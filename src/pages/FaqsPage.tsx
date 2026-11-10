@@ -6,6 +6,7 @@ import { CtaSection } from '../components/home/CtaSection';
 import { SEO } from '../components/common/SEO';
 import { ROUTE_SEO } from '../utils/seo';
 import { cn } from '../utils/cn';
+import { M } from '../components/common/HexagonalVault';
 
 export const FaqsPage: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
@@ -45,33 +46,43 @@ export const FaqsPage: React.FC = () => {
         structuredData={structuredData}
       />
 
-      {/* FAQs Hero */}
-      <section className="pt-12 pb-16 bg-gradient-to-b from-brand-bg via-brand-bg-alt/50 to-brand-bg border-b border-brand-border/70">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <SectionHeading
-            eyebrow="Help & Clear Answers"
-            title="Frequently Asked Questions"
-            description="Find direct, straightforward answers regarding our services, working methodology, custom development capabilities, and how to start a project with USolve."
-            className="mb-8"
+      {/* FAQs Hero with Interactive Hexagonal Vault */}
+      <section className="relative overflow-hidden pt-12 pb-16 bg-[#fbfbfb] border-b border-brand-border/70">
+        {/* React Bits Pro Hexagonal Vault Interactive Background */}
+        <div className="absolute inset-0 z-0 pointer-events-auto">
+          <M
+            colors={["#8bf3ff", "#8ca3ff"]}
+            backgroundColor={"#fbfbfb"}
           />
+        </div>
 
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setActiveCategory(cat.id)}
-                className={cn(
-                  'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-150 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue',
-                  activeCategory === cat.id
-                    ? 'bg-brand-blue text-white border-brand-blue shadow-sm'
-                    : 'bg-white text-brand-slate border-brand-border hover:bg-brand-bg-alt hover:text-brand-navy'
-                )}
-              >
-                {cat.label}
-              </button>
-            ))}
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 pointer-events-none">
+          <div className="pointer-events-auto">
+            <SectionHeading
+              eyebrow="Help & Clear Answers"
+              title="Frequently Asked Questions"
+              description="Find direct, straightforward answers regarding our services, working methodology, custom development capabilities, and how to start a project with USolve."
+              className="mb-8"
+            />
+
+            {/* Category Filter Pills */}
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+              {categories.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setActiveCategory(cat.id)}
+                  className={cn(
+                    'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-150 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue shadow-2xs',
+                    activeCategory === cat.id
+                      ? 'bg-brand-blue text-white border-brand-blue shadow-sm'
+                      : 'bg-white/90 backdrop-blur-xs text-brand-slate border-brand-border hover:bg-white hover:text-brand-navy'
+                  )}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>

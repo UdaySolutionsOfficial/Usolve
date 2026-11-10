@@ -16,6 +16,7 @@ import { Card } from '../components/common/Card';
 import { Button } from '../components/common/Button';
 import { SEO } from '../components/common/SEO';
 import { ROUTE_SEO, getSiteUrl } from '../utils/seo';
+import { M } from '../components/common/HexagonalVault';
 
 declare global {
   interface Window {
@@ -276,15 +277,25 @@ export const ContactPage: React.FC = () => {
         path={ROUTE_SEO.contact.path}
         structuredData={structuredData}
       />
-      {/* Contact Hero */}
-      <section className="pt-12 pb-16 bg-gradient-to-b from-brand-bg via-brand-bg-alt/50 to-brand-bg border-b border-brand-border/70">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <SectionHeading
-            eyebrow="Get In Touch"
-            title="Let's Talk About Your Project"
-            description="Whether you need a new website, custom business software, digital marketing, or AI automation, we're here to understand your requirements and discuss practical technical solutions."
-            className="mb-0"
+      {/* Contact Hero with Interactive Hexagonal Vault */}
+      <section className="relative overflow-hidden pt-12 pb-16 bg-[#fbfbfb] border-b border-brand-border/70">
+        {/* React Bits Pro Hexagonal Vault Interactive Background */}
+        <div className="absolute inset-0 z-0 pointer-events-auto">
+          <M
+            colors={["#8bf3ff", "#8ca3ff"]}
+            backgroundColor={"#fbfbfb"}
           />
+        </div>
+
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 pointer-events-none">
+          <div className="pointer-events-auto">
+            <SectionHeading
+              eyebrow="Get In Touch"
+              title="Let's Talk About Your Project"
+              description="Whether you need a new website, custom business software, digital marketing, or AI automation, we're here to understand your requirements and discuss practical technical solutions."
+              className="mb-0"
+            />
+          </div>
         </div>
       </section>
 

@@ -9,6 +9,7 @@ import { SEO } from '../components/common/SEO';
 import { ROUTE_SEO, getSiteUrl } from '../utils/seo';
 import { ProjectItem } from '../types';
 import { cn } from '../utils/cn';
+import { M } from '../components/common/HexagonalVault';
 
 export const WorkPage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -86,33 +87,43 @@ export const WorkPage: React.FC = () => {
         structuredData={structuredData}
       />
 
-      {/* Work Page Hero */}
-      <section className="pt-12 pb-16 bg-gradient-to-b from-brand-bg via-brand-bg-alt/50 to-brand-bg border-b border-brand-border/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <SectionHeading
-            eyebrow="Portfolio of Verified Solutions"
-            title="Real Projects Delivered for Real Clients"
-            description="Explore our verified portfolio of live websites, web applications, and digital systems. Every project below is linked to its genuine live deployment with authentic preview captures and grounded scope descriptions."
-            className="mb-8"
+      {/* Work Page Hero with Interactive Hexagonal Vault */}
+      <section className="relative overflow-hidden pt-12 pb-16 bg-[#fbfbfb] border-b border-brand-border/70">
+        {/* React Bits Pro Hexagonal Vault Interactive Background */}
+        <div className="absolute inset-0 z-0 pointer-events-auto">
+          <M
+            colors={["#8bf3ff", "#8ca3ff"]}
+            backgroundColor={"#fbfbfb"}
           />
+        </div>
 
-          {/* Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-            {filterButtons.map((btn) => (
-              <button
-                key={btn.id}
-                type="button"
-                onClick={() => setActiveFilter(btn.id as any)}
-                className={cn(
-                  'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-150 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue',
-                  activeFilter === btn.id
-                    ? 'bg-brand-blue text-white border-brand-blue shadow-sm'
-                    : 'bg-white text-brand-slate border-brand-border hover:bg-brand-bg-alt hover:text-brand-navy'
-                )}
-              >
-                {btn.label}
-              </button>
-            ))}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 pointer-events-none">
+          <div className="pointer-events-auto">
+            <SectionHeading
+              eyebrow="Portfolio of Verified Solutions"
+              title="Real Projects Delivered for Real Clients"
+              description="Explore our verified portfolio of live websites, web applications, and digital systems. Every project below is linked to its genuine live deployment with authentic preview captures and grounded scope descriptions."
+              className="mb-8"
+            />
+
+            {/* Filter Pills */}
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+              {filterButtons.map((btn) => (
+                <button
+                  key={btn.id}
+                  type="button"
+                  onClick={() => setActiveFilter(btn.id as any)}
+                  className={cn(
+                    'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-150 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue shadow-2xs',
+                    activeFilter === btn.id
+                      ? 'bg-brand-blue text-white border-brand-blue shadow-sm'
+                      : 'bg-white/90 backdrop-blur-xs text-brand-slate border-brand-border hover:bg-white hover:text-brand-navy'
+                  )}
+                >
+                  {btn.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>

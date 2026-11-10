@@ -5,6 +5,7 @@ import { Card } from '../components/common/Card';
 import { SEO } from '../components/common/SEO';
 import { ROUTE_SEO } from '../utils/seo';
 import { Shield, Mail, Phone, Lock, FileText, CheckCircle2 } from 'lucide-react';
+import { M } from '../components/common/HexagonalVault';
 
 export const PrivacyPolicyPage: React.FC = () => {
   return (
@@ -15,15 +16,25 @@ export const PrivacyPolicyPage: React.FC = () => {
         path={ROUTE_SEO.privacyPolicy.path}
       />
 
-      {/* Privacy Policy Hero */}
-      <section className="pt-12 pb-16 bg-gradient-to-b from-brand-bg via-brand-bg-alt/50 to-brand-bg border-b border-brand-border/70">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <SectionHeading
-            eyebrow="Corporate Governance"
-            title="Privacy Policy"
-            description="Our straightforward commitment to safeguarding personal information and being transparent about data handling practices."
-            className="mb-0"
+      {/* Privacy Policy Hero with Interactive Hexagonal Vault */}
+      <section className="relative overflow-hidden pt-12 pb-16 bg-[#fbfbfb] border-b border-brand-border/70">
+        {/* React Bits Pro Hexagonal Vault Interactive Background */}
+        <div className="absolute inset-0 z-0 pointer-events-auto">
+          <M
+            colors={["#8bf3ff", "#8ca3ff"]}
+            backgroundColor={"#fbfbfb"}
           />
+        </div>
+
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 pointer-events-none">
+          <div className="pointer-events-auto">
+            <SectionHeading
+              eyebrow="Corporate Governance"
+              title="Privacy Policy"
+              description="Our straightforward commitment to safeguarding personal information and being transparent about data handling practices."
+              className="mb-0"
+            />
+          </div>
         </div>
       </section>
 
