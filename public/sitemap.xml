@@ -1,44 +1,118 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <!-- Homepage -->
   <url>
     <loc>https://usolve.in/</loc>
-    <lastmod>2026-10-26</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://usolve.in/assets/brand/logo/logo-usolve-transparent.png</image:loc>
+      <image:title>USolve — Code Meets Creativity Brand Logo</image:title>
+      <image:caption>Official logo of USolve software development company founded by Uday Kiran Tippani</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://usolve.in/assets/brand/og-share-usolve.png</image:loc>
+      <image:title>USolve Corporate Digital Solutions 2026-2027</image:title>
+      <image:caption>We build digital solutions that move your business forward. Websites, custom software, AI systems, and digital marketing.</image:caption>
+    </image:image>
   </url>
+
+  <!-- Services & Solutions -->
   <url>
     <loc>https://usolve.in/services</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://usolve.in/assets/brand/logo/logo-usolve-transparent.png</image:loc>
+      <image:title>USolve Digital Solutions & Capabilities</image:title>
+      <image:caption>Practical software development, budget-friendly web systems, AI automation, and Meta Ads marketing</image:caption>
+    </image:image>
   </url>
+
+  <!-- Our Works & Portfolio with Client Project Images for Google Image Search -->
   <url>
     <loc>https://usolve.in/work</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://usolve.in/assets/projects/gallery/diyasnduas-1.png</image:loc>
+      <image:title>DiyasNduas E-Commerce Platform engineered by USolve</image:title>
+      <image:caption>Custom e-commerce web platform and responsive online catalog for DiyasNduas</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://usolve.in/assets/projects/gallery/surya-1.png</image:loc>
+      <image:title>Surya School Bus Tracking PWA by USolve</image:title>
+      <image:caption>Real-time fleet route visibility and progressive web app for Surya E.M. High School</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://usolve.in/assets/projects/gallery/sn-olympia-1.png</image:loc>
+      <image:title>S.N. Olympia Fitness Gym Website by USolve</image:title>
+      <image:caption>Modern commercial fitness club website with membership inquiries and facility showcases</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://usolve.in/assets/projects/gallery/ds-fitness-1.png</image:loc>
+      <image:title>DS Fitness Zone Club Web Portal by USolve</image:title>
+      <image:caption>High-performance gym presentation and lead capture platform for DS Fitness Zone</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://usolve.in/assets/projects/gallery/priyanka-1.png</image:loc>
+      <image:title>Priyanka Jewellery Digital Showroom by USolve</image:title>
+      <image:caption>Luxury fine jewellery showcase and curated catalog for Priyanka Jewellery</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://usolve.in/assets/projects/gallery/rio-1.jpg</image:loc>
+      <image:title>RIO Unlimited Restaurant Web Application by USolve</image:title>
+      <image:caption>Culinary dining website with digital menu and location navigation for RIO Unlimited</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://usolve.in/assets/projects/gallery/uday-1.png</image:loc>
+      <image:title>Uday Solutions Portfolio Archive — Predecessor to USolve</image:title>
+      <image:caption>Foundational interactive technology portfolio engineered by founder Uday Kiran Tippani</image:caption>
+    </image:image>
   </url>
+
+  <!-- About Us with Founder Photographs -->
   <url>
     <loc>https://usolve.in/about</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://usolve.in/assets/founder/founder-uday-kiran.png</image:loc>
+      <image:title>Uday Kiran Tippani — Founder &amp; CEO of USolve</image:title>
+      <image:caption>Uday Kiran Tippani, software systems architect and Founder &amp; CEO of USolve</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://usolve.in/assets/brand/og-share-usolve.png</image:loc>
+      <image:title>USolve Leadership and Philosophy — Code Meets Creativity</image:title>
+      <image:caption>Executive leadership team: Uday Kiran Tippani and Jabeed Shaik</image:caption>
+    </image:image>
   </url>
+
+  <!-- Contact Us -->
   <url>
     <loc>https://usolve.in/contact</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
+
+  <!-- FAQs -->
   <url>
     <loc>https://usolve.in/faqs</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
+
+  <!-- Privacy Policy -->
   <url>
     <loc>https://usolve.in/privacy-policy</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-10</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>

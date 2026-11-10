@@ -22,6 +22,7 @@ export const HomePage: React.FC = () => {
         title={ROUTE_SEO.home.title}
         description={ROUTE_SEO.home.description}
         path={ROUTE_SEO.home.path}
+        keywords={ROUTE_SEO.home.keywords}
         structuredData={structuredData}
       />
       <HeroSection />

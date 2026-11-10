@@ -1,7 +1,46 @@
 # https://www.robotstxt.org/robotstxt.html
+# USolve Robots Policy for Web & AI Search Crawlers
+
 User-agent: *
 Allow: /
 Disallow: /api/
 
-# Sitemap location
+# OpenAI / ChatGPT Crawlers (ChatGPT Search & Retrieval)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic Claude Crawlers
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+# Perplexity AI Search Crawler
+User-agent: PerplexityBot
+Allow: /
+
+# Google Search & Gemini / AI Overviews
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Apple Intelligence
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Microsoft Bing & Copilot
+User-agent: Bingbot
+Allow: /
+
+# Canonical Sitemaps & LLM Knowledge Manifest
 Sitemap: https://usolve.in/sitemap.xml
+# LLM Knowledge Briefing: https://usolve.in/llms.txt

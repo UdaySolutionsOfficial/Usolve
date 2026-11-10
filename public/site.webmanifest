@@ -1,0 +1,23 @@
+{
+  "name": "USolve — Code Meets Creativity | Software & Digital Solutions",
+  "short_name": "USolve",
+  "description": "USolve is a leading software development and digital solutions company founded by Uday Kiran Tippani. Budget-friendly websites, custom software, and AI systems.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#245BCC",
+  "icons": [
+    {
+      "src": "/assets/brand/logo/logo-usolve-transparent.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/brand/logo/logo-usolve-transparent.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["business", "productivity", "utilities", "developer tools"],
+  "orientation": "portrait-primary"
+}

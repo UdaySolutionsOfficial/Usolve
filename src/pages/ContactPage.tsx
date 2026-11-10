@@ -275,6 +275,11 @@ export const ContactPage: React.FC = () => {
         title={ROUTE_SEO.contact.title}
         description={ROUTE_SEO.contact.description}
         path={ROUTE_SEO.contact.path}
+        keywords={ROUTE_SEO.contact.keywords}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Contact Us', path: '/contact' },
+        ]}
         structuredData={structuredData}
       />
       {/* Contact Hero with Interactive Hexagonal Vault */}

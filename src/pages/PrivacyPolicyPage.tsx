@@ -14,6 +14,11 @@ export const PrivacyPolicyPage: React.FC = () => {
         title={ROUTE_SEO.privacyPolicy.title}
         description={ROUTE_SEO.privacyPolicy.description}
         path={ROUTE_SEO.privacyPolicy.path}
+        keywords={ROUTE_SEO.privacyPolicy.keywords}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Privacy Policy', path: '/privacy-policy' },
+        ]}
       />
 
       {/* Privacy Policy Hero with Interactive Hexagonal Vault */}
