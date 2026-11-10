@@ -225,8 +225,14 @@ export const HeroVideoSection: React.FC = () => {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Subtle Framing Eyebrow & Title */}
-        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10">
+        {/* Subtle Framing Eyebrow & Title with smooth scroll entrance */}
+        <motion.div
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: shouldReduceMotion ? 0.2 : 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-10"
+        >
           <div className="inline-flex items-center gap-2 mb-3">
             <Badge variant="blue" dot>
               Interactive Showcase
@@ -238,7 +244,7 @@ export const HeroVideoSection: React.FC = () => {
           <p className="mt-2 text-sm sm:text-base text-brand-slate max-w-xl mx-auto">
             Experience the technology, precision engineering, and craftsmanship behind USolve digital solutions.
           </p>
-        </div>
+        </motion.div>
 
         {/* Scroll to Scale Animated Video Container */}
         <motion.div

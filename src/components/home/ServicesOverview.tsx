@@ -1,10 +1,12 @@
 import React, { useRef } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '../common/Button';
 import { ConcaveCarousel, ConcaveCarouselItem } from '../common/ConcaveCarousel';
 
 export const ServicesOverview: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   const servicesData: ConcaveCarouselItem[] = [
     {
@@ -154,8 +156,14 @@ export const ServicesOverview: React.FC = () => {
     >
       {/* Sticky Viewport Container - Generously sized with zero vertical clipping so the bottom button is always 100% visible */}
       <div className="sticky top-14 sm:top-16 h-[calc(100vh-3.5rem)] sm:h-[calc(100vh-4rem)] max-h-[100dvh] flex flex-col justify-between py-1.5 sm:py-2.5 px-4 overflow-x-clip">
-        {/* Section Heading - Sleek, compact & responsive */}
-        <div className="max-w-4xl mx-auto px-4 text-center shrink-0 pt-0.5 sm:pt-1 mb-1 sm:mb-2">
+        {/* Section Heading - Sleek, compact & responsive with smooth scroll reveal */}
+        <motion.div
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: shouldReduceMotion ? 0.2 : 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-4xl mx-auto px-4 text-center shrink-0 pt-0.5 sm:pt-1 mb-1 sm:mb-2"
+        >
           <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold bg-brand-blue/10 text-brand-blue border border-brand-blue/20 mb-1">
             <span className="w-1.5 h-1.5 rounded-full bg-brand-blue animate-pulse" />
             <span>Our Core Capabilities</span>
@@ -166,7 +174,7 @@ export const ServicesOverview: React.FC = () => {
           <p className="text-xs sm:text-sm text-brand-slate max-w-xl mx-auto mt-0.5 sm:mt-1 line-clamp-1 sm:line-clamp-2">
             We build practical digital systems that streamline business operations, engage customers, and drive measurable growth.
           </p>
-        </div>
+        </motion.div>
 
         {/* 3D Concave Carousel Drum Wall - Endless 1-n-1 loop */}
         <div className="w-full flex-1 flex flex-col items-center justify-center relative z-10 pt-1 sm:pt-2 pb-0">

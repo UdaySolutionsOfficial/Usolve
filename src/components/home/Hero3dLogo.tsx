@@ -202,17 +202,22 @@ export const Hero3dLogo: React.FC = () => {
     window.addEventListener('mousemove', handlePointerMove, { passive: true });
     window.addEventListener('touchmove', handlePointerMove, { passive: true });
 
-    // Handle container resize
+    // Handle container resize via ResizeObserver & Window Resize for pixel-perfect responsiveness
     const handleResize = () => {
       if (!container) return;
-      const w = container.clientWidth || 460;
-      const h = container.clientHeight || 460;
+      const w = container.clientWidth || 320;
+      const h = container.clientHeight || 320;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
 
     window.addEventListener('resize', handleResize);
+
+    const resizeObserver = new ResizeObserver(() => {
+      handleResize();
+    });
+    resizeObserver.observe(container);
 
     // 8. Animation Render Loop with Fluid Breathing & Caustic Shimmer
     const clock = new THREE.Clock();
@@ -248,6 +253,7 @@ export const Hero3dLogo: React.FC = () => {
       window.removeEventListener('mousemove', handlePointerMove);
       window.removeEventListener('touchmove', handlePointerMove);
       window.removeEventListener('resize', handleResize);
+      resizeObserver.disconnect();
 
       geom1.dispose();
       geom2.dispose();
@@ -265,12 +271,12 @@ export const Hero3dLogo: React.FC = () => {
   }, []);
 
   return (
-    <div className="relative w-full max-w-[460px] aspect-square flex items-center justify-center select-none pointer-events-auto">
+    <div className="relative w-full max-w-[270px] sm:max-w-[340px] md:max-w-[400px] lg:max-w-[460px] aspect-square flex items-center justify-center select-none pointer-events-auto mx-auto">
       {/* Soft Ambient Radial Lighting Accent beneath 3D Logo */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="w-72 h-72 rounded-full bg-gradient-to-tr from-[#8bf3ff]/30 via-[#2E68B2]/15 to-transparent blur-3xl" />
-        <div className="absolute w-[340px] h-[340px] rounded-full border border-dashed border-cyan-400/20 pointer-events-none animate-[spin_60s_linear_infinite]" />
-        <div className="absolute w-[420px] h-[420px] rounded-full border border-brand-border/30 pointer-events-none animate-[spin_80s_linear_infinite_reverse]" />
+        <div className="w-[75%] h-[75%] rounded-full bg-gradient-to-tr from-[#8bf3ff]/30 via-[#2E68B2]/15 to-transparent blur-2xl sm:blur-3xl" />
+        <div className="absolute w-[88%] h-[88%] rounded-full border border-dashed border-cyan-400/20 pointer-events-none animate-[spin_60s_linear_infinite]" />
+        <div className="absolute w-[102%] h-[102%] rounded-full border border-brand-border/30 pointer-events-none animate-[spin_80s_linear_infinite_reverse]" />
       </div>
 
       {/* The Real-Time Three.js WebGL 3D Model Canvas */}

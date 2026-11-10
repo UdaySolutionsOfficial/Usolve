@@ -420,7 +420,13 @@ export const FeaturedProjects: React.FC = () => {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16">
-          <div className="max-w-2xl">
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-2xl"
+          >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue-light border border-brand-blue/20 text-brand-blue text-xs font-semibold uppercase tracking-wider mb-3">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Selected Portfolio</span>
@@ -431,17 +437,23 @@ export const FeaturedProjects: React.FC = () => {
             <p className="mt-3 text-base sm:text-lg text-brand-slate leading-relaxed">
               Explore live websites and applications engineered by USolve. Click any project to inspect full case details.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="mt-6 md:mt-0">
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-6 md:mt-0"
+          >
             <Link
               to="/work"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-brand-bg-alt text-brand-navy text-sm font-semibold border border-brand-border hover:border-brand-blue/40 shadow-xs transition-all duration-200 group"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-brand-bg-alt text-brand-navy text-sm font-semibold border border-brand-border hover:border-brand-blue/40 shadow-xs hover:shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 group"
             >
               <span>Explore All 7 Projects</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
-          </div>
+          </motion.div>
         </div>
 
         {/* Futuristic On-Scroll Stacking Cards Container */}

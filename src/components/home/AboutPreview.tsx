@@ -1,16 +1,25 @@
 import React from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { COMPANY_INFO } from '../../data/company';
 import { Button } from '../common/Button';
 import { Badge } from '../common/Badge';
 
 export const AboutPreview: React.FC = () => {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <section className="py-20 sm:py-24 bg-brand-bg-alt/40 border-b border-brand-border/70">
+    <section className="py-20 sm:py-24 bg-brand-bg-alt/40 border-b border-brand-border/70 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Text */}
-          <div className="lg:col-span-7 space-y-6">
+          <motion.div
+            initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -25 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: shouldReduceMotion ? 0.2 : 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 space-y-6"
+          >
             <Badge variant="blue" dot>
               About USolve
             </Badge>
@@ -30,15 +39,22 @@ export const AboutPreview: React.FC = () => {
                 variant="primary"
                 size="md"
                 icon={<ArrowRight className="w-4 h-4" />}
+                className="shadow-sm hover:shadow-md transition-shadow"
               >
                 Learn More About Our Team & Mission
               </Button>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Summary Card / Leadership Snapshot */}
-          <div className="lg:col-span-5">
-            <div className="bg-white rounded-2xl border border-brand-border p-6 sm:p-8 shadow-card hover:shadow-card-hover transition-shadow space-y-6">
+          <motion.div
+            initial={{ opacity: 0, x: shouldReduceMotion ? 0 : 25, scale: shouldReduceMotion ? 1 : 0.96 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: shouldReduceMotion ? 0.2 : 0.65, delay: shouldReduceMotion ? 0 : 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5"
+          >
+            <div className="bg-white rounded-2xl border border-brand-border p-6 sm:p-8 shadow-card hover:shadow-[0_20px_45px_rgba(20,39,68,0.12)] transition-shadow duration-300 space-y-6">
               <div className="flex items-center justify-between border-b border-brand-border pb-3">
                 <h3 className="text-xs font-bold text-brand-navy uppercase tracking-wider">
                   Company Leadership
@@ -50,7 +66,10 @@ export const AboutPreview: React.FC = () => {
 
               <div className="space-y-5">
                 {COMPANY_INFO.founders.map((founder, idx) => (
-                  <div key={idx} className="flex items-start gap-4">
+                  <div
+                    key={idx}
+                    className="flex items-start gap-4 p-2.5 rounded-xl hover:bg-brand-bg-alt/70 transition-colors duration-200"
+                  >
                     {founder.image ? (
                       <img
                         src={founder.image}
@@ -82,7 +101,7 @@ export const AboutPreview: React.FC = () => {
                 <span className="text-brand-navy font-semibold">India</span>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
