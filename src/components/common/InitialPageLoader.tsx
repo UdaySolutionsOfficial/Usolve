@@ -1,19 +1,42 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, FastForward } from 'lucide-react';
+import { FastForward, Sparkles } from 'lucide-react';
 
 export const InitialPageLoader: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [statusText, setStatusText] = useState('Initializing Studio...');
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const timerRef = useRef<any>(null);
+  const [stage, setStage] = useState<'initial' | 'filling' | 'revealed' | 'morphing' | 'done'>('initial');
+  const [navTarget, setNavTarget] = useState<{ x: number; y: number; scale: number }>({ x: 0, y: 0, scale: 0.5 });
+  const hasFinishedRef = useRef(false);
 
   useEffect(() => {
-    // Check if user already saw the intro loader in this browser session
+    // Check if user already saw the intro in this browser session
     const hasSeenIntro = sessionStorage.getItem('usolve_intro_completed');
     const urlParams = new URLSearchParams(window.location.search);
     const forceReplay = urlParams.get('replay') === 'true';
+    const freezeStage = urlParams.get('intro_stage') as 'initial' | 'filling' | 'revealed' | 'morphing' | 'midmorph' | null;
+
+    if (freezeStage) {
+      setIsVisible(true);
+      setStage(freezeStage === 'midmorph' ? 'morphing' : freezeStage);
+      document.body.style.overflow = 'hidden';
+      if (freezeStage === 'morphing' || freezeStage === 'midmorph') {
+        const navLogo = document.getElementById('navbar-brand-logo');
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight / 2;
+        if (navLogo) {
+          const navRect = navLogo.getBoundingClientRect();
+          const targetX = navRect.left + navRect.width / 2 - centerX;
+          const targetY = navRect.top + navRect.height / 2 - centerY;
+          const targetScale = Math.min(1, Math.max(0.42, navRect.height / 76));
+          setNavTarget({
+            x: freezeStage === 'midmorph' ? targetX * 0.5 : targetX,
+            y: freezeStage === 'midmorph' ? targetY * 0.5 : targetY,
+            scale: freezeStage === 'midmorph' ? 0.72 : targetScale,
+          });
+        }
+      }
+      return;
+    }
 
     if (hasSeenIntro && !forceReplay) {
       setIsVisible(false);
@@ -21,213 +44,243 @@ export const InitialPageLoader: React.FC = () => {
     }
 
     setIsVisible(true);
-
-    // Lock body scrolling during intro playback
     document.body.style.overflow = 'hidden';
 
-    // Start video playback
-    const video = videoRef.current;
-    if (video) {
-      video.muted = true;
-      video.play().catch(() => {
-        // Autoplay fallback if blocked
-      });
-    }
+    // Sequence Choreography (Calibrated to reference video):
+    // 0ms: Black screen with faint metallic logo outline
+    // 150ms: Liquid luminous fill rises from bottom to top
+    const t1 = setTimeout(() => {
+      setStage('filling');
+    }, 150);
 
-    // High-precision smooth progress counter fallback (reaches 100% in ~3.8 seconds)
-    const startTime = Date.now();
-    const targetDuration = 3800; // 3.8s
+    // 1500ms: Fill reaches 100%, specular flash sweeps, and company name & tagline reveal
+    const t2 = setTimeout(() => {
+      setStage('revealed');
+    }, 1500);
 
-    const updateInterval = setInterval(() => {
-      const elapsed = Date.now() - startTime;
-      const currentPct = Math.min(100, Math.round((elapsed / targetDuration) * 100));
-      setProgress((prev) => Math.max(prev, currentPct));
+    // 3200ms: Measure navbar position and start smooth morph to navbar
+    const t3 = setTimeout(() => {
+      const navLogo = document.getElementById('navbar-brand-logo');
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
 
-      if (currentPct < 30) {
-        setStatusText('Loading Core Architecture...');
-      } else if (currentPct < 70) {
-        setStatusText('Initializing 3D Interactive Engines...');
-      } else if (currentPct < 98) {
-        setStatusText('Synthesizing Visual Experience...');
+      if (navLogo) {
+        const navRect = navLogo.getBoundingClientRect();
+        // Target is the center of the navbar logo element
+        const targetX = navRect.left + navRect.width / 2 - centerX;
+        const targetY = navRect.top + navRect.height / 2 - centerY;
+        const targetScale = Math.min(1, Math.max(0.42, navRect.height / 76));
+
+        setNavTarget({ x: targetX, y: targetY, scale: targetScale });
       } else {
-        setStatusText('Experience Ready');
+        const isMobile = window.innerWidth < 640;
+        setNavTarget({
+          x: isMobile ? -window.innerWidth / 2 + 100 : -window.innerWidth / 2 + 180,
+          y: -window.innerHeight / 2 + (isMobile ? 36 : 40),
+          scale: isMobile ? 0.45 : 0.5,
+        });
       }
+      setStage('morphing');
+    }, 3200);
 
-      if (currentPct >= 100) {
-        clearInterval(updateInterval);
-        completeIntro();
-      }
-    }, 40);
+    // 4100ms: Complete handoff, set session flag, unmount overlay
+    const t4 = setTimeout(() => {
+      completeIntro();
+    }, 4150);
 
-    timerRef.current = updateInterval;
+    // Escape key listener to skip
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') completeIntro();
+    };
+    window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      clearInterval(updateInterval);
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+      clearTimeout(t4);
+      window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
     };
   }, []);
 
   const completeIntro = () => {
+    if (hasFinishedRef.current) return;
+    hasFinishedRef.current = true;
     sessionStorage.setItem('usolve_intro_completed', 'true');
+    setStage('done');
     setTimeout(() => {
       setIsVisible(false);
       document.body.style.overflow = '';
-    }, 350);
+    }, 200);
   };
 
-  const handleSkip = () => {
-    if (timerRef.current) clearInterval(timerRef.current);
-    completeIntro();
-  };
-
-  const handleVideoTimeUpdate = () => {
-    const video = videoRef.current;
-    if (video && video.duration) {
-      const videoPct = Math.round((video.currentTime / video.duration) * 100);
-      setProgress((prev) => Math.max(prev, videoPct));
-      if (videoPct >= 98) {
-        completeIntro();
-      }
-    }
-  };
-
-  const handleVideoEnded = () => {
-    setProgress(100);
-    completeIntro();
-  };
+  if (!isVisible) return null;
 
   return (
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          key="initial-page-loader"
+          key="usolve-intro-curtain"
           initial={{ opacity: 1 }}
-          exit={{
-            opacity: 0,
-            scale: 1.04,
-            filter: 'blur(10px)',
-            transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+          animate={{
+            opacity:
+              stage === 'morphing'
+                ? new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '').get('intro_stage') === 'midmorph'
+                  ? 0.75
+                  : 0
+                : 1,
+            transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
           }}
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#070D18] select-none overflow-hidden"
+          exit={{ opacity: 0, transition: { duration: 0.25 } }}
+          className="fixed inset-0 z-[9999] pointer-events-none flex items-center justify-center select-none overflow-hidden"
+          style={{ backgroundColor: '#070D18' }}
           role="dialog"
-          aria-label="USolve Interactive Page Loader"
+          data-stage={stage}
+          aria-label="USolve Intro Animation"
         >
-          {/* Ambient Lighting Background */}
+          {/* Ambient Cyber Grid & Subtle Spotlight in Dark Background */}
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500/15 rounded-full blur-[100px]" />
-            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-blue/20 rounded-full blur-[120px]" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-gradient-to-tr from-brand-blue/20 via-cyan-500/15 to-transparent blur-[120px] rounded-full" />
             <div className="absolute inset-0 hero-grid-pattern opacity-20" />
           </div>
 
-          {/* Top Floating Controls */}
-          <div className="absolute top-5 left-5 right-5 sm:top-8 sm:left-8 sm:right-8 flex items-center justify-between z-20 pointer-events-auto">
-            {/* Brand Logo & Name */}
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-blue to-cyan-400 p-0.5 shadow-lg shadow-cyan-500/20">
-                <img
-                  src="/assets/brand/logo/logo-usolve-transparent.png"
-                  alt="USolve"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <div>
-                <span className="font-heading font-extrabold text-sm tracking-tight text-white block">
-                  USolve
-                </span>
-                <span className="text-[10px] font-mono tracking-wider text-cyan-300 uppercase block -mt-0.5">
-                  Code Meets Creativity
-                </span>
-              </div>
-            </div>
-
-            {/* Skip Button */}
+          {/* Skip Intro Floating Button */}
+          <div className="absolute bottom-6 right-6 z-50 pointer-events-auto">
             <button
               type="button"
-              onClick={handleSkip}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/90 hover:text-white border border-white/20 text-xs font-semibold backdrop-blur-md transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg cursor-pointer"
-              title="Skip intro animation"
+              onClick={completeIntro}
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white border border-white/15 text-xs font-semibold backdrop-blur-md transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg cursor-pointer"
+              title="Skip intro animation (Esc)"
             >
               <span>Skip Intro</span>
               <FastForward className="w-3.5 h-3.5 text-cyan-300" />
             </button>
           </div>
 
-          {/* Center Stage Cinematic Video Card */}
+          {/* Central Logo & Brand Lockup that Morphs into the Navbar */}
           <motion.div
-            initial={{ scale: 0.92, opacity: 0, y: 15 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-2xl px-4 sm:px-6"
+            initial={{ x: 0, y: 0, scale: 1, opacity: 1 }}
+            animate={
+              stage === 'morphing'
+                ? {
+                    x: navTarget.x,
+                    y: navTarget.y,
+                    scale: navTarget.scale,
+                    opacity:
+                      new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '').get('intro_stage') === 'midmorph'
+                        ? 1
+                        : [1, 1, 0],
+                    transition: {
+                      duration: 0.85,
+                      times: [0, 0.75, 1],
+                      ease: [0.22, 1, 0.36, 1],
+                    },
+                  }
+                : { x: 0, y: 0, scale: 1, opacity: 1 }
+            }
+            className="relative z-20 flex items-center gap-4 sm:gap-6 px-4"
           >
-            <div className="relative rounded-2xl sm:rounded-3xl bg-[#0B1528]/95 border border-white/15 shadow-[0_30px_90px_rgba(0,180,216,0.25)] overflow-hidden backdrop-blur-xl">
-              {/* Studio Window Header Bar */}
-              <div className="bg-white/[0.04] border-b border-white/10 px-4 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between">
-                <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500/90 inline-block shadow-xs" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400/90 inline-block shadow-xs" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/90 inline-block shadow-xs" />
-                </div>
+            {/* 3D Animated Logo with Liquid Filling & Specular Sheen */}
+            <div className="relative w-16 h-16 sm:w-22 sm:h-22 shrink-0 flex items-center justify-center">
+              {/* Layer 1: Ambient Luminous Backglow */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{
+                  opacity: stage !== 'initial' ? 0.75 : 0,
+                  scale: stage !== 'initial' ? [1, 1.15, 1] : 0.8,
+                }}
+                transition={{ duration: 1.6, repeat: Infinity, repeatType: 'reverse' }}
+                className="absolute inset-0 rounded-2xl bg-cyan-400/35 blur-xl pointer-events-none"
+              />
 
-                <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                  <span className="text-[11px] font-mono font-medium text-slate-300 tracking-wider uppercase">
-                    Interactive Load Sequence
-                  </span>
-                </div>
+              {/* Layer 2: Faint Metallic Outline Silhouette */}
+              <img
+                src="/assets/brand/logo/usolve-3d-metallic-cyan.png"
+                alt="USolve Outline"
+                width="88"
+                height="88"
+                className="absolute inset-0 w-full h-full object-contain opacity-35 filter brightness-125 contrast-150"
+              />
 
-                <div className="font-mono text-xs font-bold text-cyan-300">
-                  {progress}%
-                </div>
-              </div>
+              {/* Layer 3: Liquid Fill Mask Rising from 0% to 100% */}
+              <motion.div
+                initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
+                animate={{
+                  clipPath:
+                    stage === 'initial'
+                      ? 'inset(100% 0% 0% 0%)'
+                      : 'inset(0% 0% 0% 0%)',
+                }}
+                transition={{
+                  duration: 1.05,
+                  ease: [0.25, 1, 0.5, 1],
+                }}
+                className="relative w-full h-full flex items-center justify-center overflow-hidden"
+              >
+                {/* Vibrant Full-Color 3D Metallic Cyan Emblem */}
+                <img
+                  src="/assets/brand/logo/usolve-3d-metallic-cyan.png"
+                  alt="USolve Active Logo"
+                  width="88"
+                  height="88"
+                  className="w-full h-full object-contain filter drop-shadow-[0_0_24px_rgba(0,180,216,0.9)]"
+                />
 
-              {/* Video Player Container */}
-              <div className="relative aspect-video w-full bg-black/60 overflow-hidden flex items-center justify-center">
-                <video
-                  ref={videoRef}
-                  autoPlay
-                  muted
-                  playsInline
-                  preload="auto"
-                  onTimeUpdate={handleVideoTimeUpdate}
-                  onEnded={handleVideoEnded}
-                  className="w-full h-full object-cover"
-                >
-                  <source src="/videos/usolve-onload-animation.mp4" type="video/mp4" />
-                  <source src="/videos/on%20load%20small%20animation%20intractive.mp4" type="video/mp4" />
-                </video>
+                {/* Animated Rising Luminous Wave Line */}
+                <motion.div
+                  initial={{ top: '100%', opacity: 1 }}
+                  animate={{
+                    top: stage === 'initial' ? '100%' : '0%',
+                    opacity: stage === 'revealed' || stage === 'morphing' ? 0 : 1,
+                  }}
+                  transition={{ duration: 1.05, ease: [0.25, 1, 0.5, 1] }}
+                  className="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-cyan-300 to-transparent shadow-[0_0_14px_#38bdf8]"
+                />
+              </motion.div>
 
-                {/* Subtle Glassmorphic Sheen Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10 pointer-events-none" />
-              </div>
-
-              {/* Dynamic Bottom Status Bar & Progress Line */}
-              <div className="p-4 sm:p-5 bg-white/[0.02] border-t border-white/10">
-                <div className="flex items-center justify-between text-xs mb-2">
-                  <div className="flex items-center gap-2 text-slate-300">
-                    <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-                    <span className="font-medium tracking-wide">{statusText}</span>
-                  </div>
-                  <span className="font-mono text-[11px] text-cyan-300/80">
-                    {progress === 100 ? 'Complete' : 'Loading...'}
-                  </span>
-                </div>
-
-                {/* Neon Gradient Progress Bar */}
-                <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden relative">
-                  <motion.div
-                    className="h-full bg-gradient-to-r from-cyan-400 via-brand-blue to-indigo-400 rounded-full shadow-[0_0_12px_rgba(0,180,216,0.8)]"
-                    style={{ width: `${progress}%` }}
-                    transition={{ ease: 'easeOut', duration: 0.1 }}
-                  />
-                </div>
-              </div>
+              {/* Layer 4: Specular Shine Flash across Logo at 100% Fill */}
+              <motion.div
+                initial={{ x: '-150%', opacity: 0 }}
+                animate={{
+                  x: stage === 'revealed' || stage === 'morphing' ? '200%' : '-150%',
+                  opacity: stage === 'revealed' ? [0, 0.9, 0] : 0,
+                }}
+                transition={{ duration: 0.65, ease: 'easeOut' }}
+                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent skew-x-12 pointer-events-none"
+              />
             </div>
-          </motion.div>
 
-          {/* Subtle Bottom Credit */}
-          <div className="absolute bottom-6 z-10 text-center font-mono text-[11px] text-slate-400 tracking-wider">
-            USOLVE.IN &bull; CREATIVE TECHNOLOGY STUDIO
-          </div>
+            {/* Typography & Tagline Reveal (Exactly like Teseract Reference Video) */}
+            <motion.div
+              initial={{ opacity: 0, x: -25, filter: 'blur(12px)' }}
+              animate={
+                stage === 'revealed' || stage === 'morphing'
+                  ? { opacity: 1, x: 0, filter: 'blur(0px)' }
+                  : { opacity: 0, x: -25, filter: 'blur(12px)' }
+              }
+              transition={{
+                duration: 0.75,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="flex flex-col justify-center whitespace-nowrap"
+            >
+              {/* Company Name: USOLVE */}
+              <div className="flex items-center gap-2 sm:gap-3">
+                <span className="font-heading font-extrabold text-3xl sm:text-5xl text-white tracking-[0.28em] leading-none drop-shadow-[0_2px_16px_rgba(0,180,216,0.65)]">
+                  USOLVE
+                </span>
+                <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400 animate-pulse" />
+              </div>
+
+              {/* Tagline / Quotation: CODE MEETS CREATIVITY */}
+              <div className="mt-1 sm:mt-1.5 flex items-center gap-2">
+                <span className="text-[11px] sm:text-xs font-mono font-bold text-cyan-300 tracking-[0.42em] uppercase">
+                  CODE MEETS CREATIVITY
+                </span>
+              </div>
+            </motion.div>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

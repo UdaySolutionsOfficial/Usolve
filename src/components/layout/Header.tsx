@@ -67,6 +67,7 @@ export const Header: React.FC = () => {
             {/* Brand Logo */}
             <Link
               to="/"
+              id="navbar-brand-logo"
               className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue rounded-lg py-1"
             >
               <img
