@@ -2,6 +2,7 @@ import React, { Suspense, lazy } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { Layout } from './components/layout/Layout';
 import { ScrollToTop } from './components/common/ScrollToTop';
+import { InitialPageLoader } from './components/common/InitialPageLoader';
 import { Button } from './components/common/Button';
 import { ArrowLeft, HelpCircle, Loader2 } from 'lucide-react';
 
@@ -48,6 +49,7 @@ const NotFoundPage: React.FC = () => {
 export const App: React.FC = () => {
   return (
     <Layout>
+      <InitialPageLoader />
       <ScrollToTop />
       <Suspense fallback={<PageLoader />}>
         <Routes>
