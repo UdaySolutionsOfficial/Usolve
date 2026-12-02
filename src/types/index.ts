@@ -15,7 +15,7 @@ export interface ProjectItem {
   name: string;
   category: string;
   shortSummary: string;
-  liveUrl: string;
+  liveUrl?: string;
   verifiedDetails: string[];
   techStack: string[];
   imageSrc?: string;

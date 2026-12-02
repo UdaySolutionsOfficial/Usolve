@@ -308,7 +308,7 @@ const ServiceCardInner: React.FC<ServiceCardInnerProps> = ({
         transform: `perspective(1200px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
         transition: isHovered ? 'transform 0.12s ease-out' : 'transform 0.4s ease-out',
       }}
-      className="group relative bg-white/95 backdrop-blur-xl border border-brand-border/80 hover:border-cyan-400/70 rounded-3xl p-5 sm:p-7 shadow-[0_20px_50px_rgba(20,39,68,0.08)] hover:shadow-[0_30px_70px_rgba(0,180,216,0.22)] transition-all duration-300 overflow-hidden"
+      className="group relative bg-white/95 border border-brand-border/80 hover:border-cyan-400/70 rounded-3xl p-5 sm:p-7 shadow-[0_20px_50px_rgba(20,39,68,0.08)] hover:shadow-[0_30px_70px_rgba(0,180,216,0.22)] transition-all duration-300 overflow-hidden"
     >
       {/* Neon Border Glow Highlight on Hover */}
       <div

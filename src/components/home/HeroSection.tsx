@@ -1,10 +1,26 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, ShieldCheck, Zap } from 'lucide-react';
 import { Button } from '../common/Button';
 import { Badge } from '../common/Badge';
-import { Hero3dLogo } from './Hero3dLogo';
 import { M } from '../common/HexagonalVault';
+
+const Hero3dLogo = lazy(() =>
+  import('./Hero3dLogo').then((m) => ({ default: m.Hero3dLogo }))
+);
+
+const HeroLogoFallback: React.FC = () => (
+  <div className="relative w-full max-w-[270px] sm:max-w-[340px] md:max-w-[400px] lg:max-w-[460px] aspect-square flex items-center justify-center mx-auto">
+    <div className="w-[75%] h-[75%] rounded-full bg-gradient-to-tr from-[#8bf3ff]/30 via-[#2E68B2]/15 to-transparent blur-2xl" />
+    <img
+      src="/assets/brand/logo/usolve-3d-metallic-cyan.png"
+      alt="USolve 3D Emblem"
+      width="220"
+      height="220"
+      className="absolute w-40 h-40 sm:w-52 sm:h-52 object-contain opacity-90 drop-shadow-xl"
+    />
+  </div>
+);
 
 export const HeroSection: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -52,7 +68,9 @@ export const HeroSection: React.FC = () => {
             }}
             className="order-1 lg:order-2 lg:col-span-5 flex items-center justify-center pt-2 sm:pt-0"
           >
-            <Hero3dLogo />
+            <Suspense fallback={<HeroLogoFallback />}>
+              <Hero3dLogo />
+            </Suspense>
           </motion.div>
 
           {/* Hero Content Column: Order 2 on mobile (Below 3D Logo), Order 1 on desktop (Left Side) */}

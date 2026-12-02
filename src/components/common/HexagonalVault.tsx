@@ -79,18 +79,23 @@ export const HexagonalVault: React.FC<HexagonalVaultProps> = ({
       return `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
     };
 
-    // Edge lattice grid
+    // Edge lattice grid & cached offscreen resting lattice canvas
     let edges: Edge[] = [];
+    const bgCanvas = document.createElement('canvas');
+    const bgCtx = bgCanvas.getContext('2d', { alpha: false });
 
     const buildGrid = () => {
       width = container.clientWidth || window.innerWidth;
       height = container.clientHeight || 600;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
+
+      bgCanvas.width = canvas.width;
+      bgCanvas.height = canvas.height;
 
       const r = hexagonSize;
       const dx = 1.5 * r;
@@ -141,6 +146,24 @@ export const HexagonalVault: React.FC<HexagonalVaultProps> = ({
       }
 
       edges = Array.from(edgeMap.values());
+
+      // Pre-render resting hexagonal lattice once onto offscreen canvas
+      if (bgCtx) {
+        bgCtx.save();
+        bgCtx.scale(dpr, dpr);
+        bgCtx.fillStyle = backgroundColor;
+        bgCtx.fillRect(0, 0, width, height);
+        bgCtx.beginPath();
+        for (let i = 0; i < edges.length; i++) {
+          const e = edges[i];
+          bgCtx.moveTo(e.x1, e.y1);
+          bgCtx.lineTo(e.x2, e.y2);
+        }
+        bgCtx.strokeStyle = 'rgba(215, 222, 232, 0.42)';
+        bgCtx.lineWidth = 1;
+        bgCtx.stroke();
+        bgCtx.restore();
+      }
     };
 
     buildGrid();
@@ -229,10 +252,17 @@ export const HexagonalVault: React.FC<HexagonalVaultProps> = ({
 
     window.addEventListener('resize', handleWindowResize);
 
-    // Animation Render Loop
+    // Animation Render Loop (pauses automatically when scrolled out of view)
     let lastTime = performance.now();
+    let isInView = true;
+    let isDisposed = false;
 
     const render = (now: number) => {
+      if (isDisposed || !isInView || document.hidden) {
+        animId = 0;
+        return;
+      }
+
       const dt = Math.min(0.1, (now - lastTime) / 1000);
       lastTime = now;
 
@@ -273,107 +303,101 @@ export const HexagonalVault: React.FC<HexagonalVaultProps> = ({
         }
       }
 
-      // Clear Canvas
+      // Pass 1: Blit pre-rendered resting lattice canvas in a single fast GPU copy
       ctx.save();
-      ctx.scale(dpr, dpr);
-
-      ctx.fillStyle = backgroundColor;
-      ctx.fillRect(0, 0, width, height);
-
-      // Pass 1: Draw resting faint lattice (single batched path for 120 FPS performance)
-      ctx.beginPath();
-      for (let i = 0; i < edges.length; i++) {
-        const e = edges[i];
-        ctx.moveTo(e.x1, e.y1);
-        ctx.lineTo(e.x2, e.y2);
+      if (bgCtx) {
+        ctx.drawImage(bgCanvas, 0, 0);
+      } else {
+        ctx.scale(dpr, dpr);
+        ctx.fillStyle = backgroundColor;
+        ctx.fillRect(0, 0, width, height);
       }
-      ctx.strokeStyle = 'rgba(215, 222, 232, 0.42)'; // Subtle resting blueprint line
-      ctx.lineWidth = 1;
-      ctx.stroke();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       // Pass 2: Calculate edge illumination, afterglow decay & spark wave collisions
       const litEdges: Array<{ edge: Edge; glow: number; tColor: number }> = [];
+      const hasWaves = sparkWaves.length > 0;
 
       for (let i = 0; i < edges.length; i++) {
         const e = edges[i];
 
-        // Distance from cursor light
-        const dist = Math.hypot(e.midX - light.x, e.midY - light.y);
+        // Quick AABB rejection avoids sqrt/hypot for far edges
         let directLight = 0;
-
-        if (dist < dynamicRadius) {
-          const ratio = 1 - dist / dynamicRadius;
-          directLight = Math.pow(ratio, 1.5);
+        const edx = Math.abs(e.midX - light.x);
+        const edy = Math.abs(e.midY - light.y);
+        if (edx < dynamicRadius && edy < dynamicRadius) {
+          const dist = Math.hypot(edx, edy);
+          if (dist < dynamicRadius) {
+            const ratio = 1 - dist / dynamicRadius;
+            directLight = ratio * Math.sqrt(ratio);
+          }
         }
 
         // Afterglow decay
         if (directLight > e.afterglow) {
           e.afterglow = directLight;
-        } else {
+        } else if (e.afterglow > 0) {
           e.afterglow = Math.max(0, e.afterglow - dt * 1.35);
         }
 
-        // Spark wave collision
+        // Spark wave collision (skipped if no active waves)
         let sparkImpact = 0;
-        for (let w = 0; w < sparkWaves.length; w++) {
-          const wave = sparkWaves[w];
-          const distToWaveCenter = Math.hypot(e.midX - wave.x, e.midY - wave.y);
-          const distToWaveFront = Math.abs(distToWaveCenter - wave.radius);
-          const waveThickness = 28;
+        if (hasWaves) {
+          for (let w = 0; w < sparkWaves.length; w++) {
+            const wave = sparkWaves[w];
+            const distToWaveCenter = Math.hypot(e.midX - wave.x, e.midY - wave.y);
+            const distToWaveFront = Math.abs(distToWaveCenter - wave.radius);
+            const waveThickness = 28;
 
-          if (distToWaveFront < waveThickness) {
-            const frontRatio = 1 - distToWaveFront / waveThickness;
-            const impact = frontRatio * wave.alpha;
-            if (impact > sparkImpact) sparkImpact = impact;
+            if (distToWaveFront < waveThickness) {
+              const frontRatio = 1 - distToWaveFront / waveThickness;
+              const impact = frontRatio * wave.alpha;
+              if (impact > sparkImpact) sparkImpact = impact;
+            }
           }
         }
 
-        e.spark = Math.max(sparkImpact, e.spark - dt * 2.5);
+        if (sparkImpact > e.spark) {
+          e.spark = sparkImpact;
+        } else if (e.spark > 0) {
+          e.spark = Math.max(0, e.spark - dt * 2.5);
+        }
 
         const totalGlow = Math.min(1.4, Math.max(directLight, e.afterglow) + e.spark * 1.1);
 
         if (totalGlow > 0.02) {
-          // Color distribution across angle/position
           const tColor = (Math.sin(e.midX * 0.005 + e.midY * 0.004) + 1) / 2;
           litEdges.push({ edge: e, glow: totalGlow, tColor });
         }
       }
 
-      // Pass 3: Draw illuminated & glowing edges with smooth gradient interpolation
+      // Pass 3: Hardware-accelerated dual-stroke bloom (avoids expensive Canvas2D shadowBlur)
+      ctx.lineCap = 'round';
       for (let i = 0; i < litEdges.length; i++) {
         const { edge, glow, tColor } = litEdges[i];
+
+        if (glow > 0.35) {
+          ctx.beginPath();
+          ctx.moveTo(edge.x1, edge.y1);
+          ctx.lineTo(edge.x2, edge.y2);
+          ctx.lineWidth = 4.5 + glow * 3.5;
+          ctx.strokeStyle = interpolateColor(tColor, Math.min(0.26, glow * 0.16));
+          ctx.stroke();
+        }
 
         ctx.beginPath();
         ctx.moveTo(edge.x1, edge.y1);
         ctx.lineTo(edge.x2, edge.y2);
-
-        // Line width scales with glow intensity
-        const lineWidth = 1.2 + glow * 1.8;
-        ctx.lineWidth = lineWidth;
-
-        // Color interpolation between #8bf3ff and #8ca3ff
-        const strokeAlpha = Math.min(1, 0.2 + glow * 0.85);
-        ctx.strokeStyle = interpolateColor(tColor, strokeAlpha);
-
-        // Soft bloom on highly active edges
-        if (glow > 0.35) {
-          ctx.shadowColor = colors[0];
-          ctx.shadowBlur = Math.min(12, glow * 9);
-        } else {
-          ctx.shadowBlur = 0;
-        }
-
+        ctx.lineWidth = 1.2 + glow * 1.8;
+        ctx.strokeStyle = interpolateColor(tColor, Math.min(1, 0.2 + glow * 0.85));
         ctx.stroke();
 
-        // Extra spark highlight (white-hot electric flash along the edge)
         if (edge.spark > 0.4) {
           ctx.beginPath();
           ctx.moveTo(edge.x1, edge.y1);
           ctx.lineTo(edge.x2, edge.y2);
-          ctx.lineWidth = 1;
+          ctx.lineWidth = 1.2;
           ctx.strokeStyle = `rgba(255, 255, 255, ${Math.min(1, edge.spark * 0.95)})`;
-          ctx.shadowColor = '#ffffff';
-          ctx.shadowBlur = 6;
           ctx.stroke();
         }
       }
@@ -382,10 +406,34 @@ export const HexagonalVault: React.FC<HexagonalVaultProps> = ({
       animId = requestAnimationFrame(render);
     };
 
+    const startLoop = () => {
+      if (!animId && !isDisposed && isInView && !document.hidden) {
+        lastTime = performance.now();
+        animId = requestAnimationFrame(render);
+      }
+    };
+
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        isInView = entries[0]?.isIntersecting ?? true;
+        if (isInView) startLoop();
+      },
+      { threshold: 0.01 }
+    );
+    visibilityObserver.observe(container);
+
+    const handleVisibilityChange = () => {
+      if (!document.hidden) startLoop();
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
     animId = requestAnimationFrame(render);
 
     return () => {
-      cancelAnimationFrame(animId);
+      isDisposed = true;
+      if (animId) cancelAnimationFrame(animId);
+      visibilityObserver.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('mousemove', handlePointerMove);
       window.removeEventListener('mousedown', handlePointerDown);
       window.removeEventListener('touchstart', handlePointerMove);

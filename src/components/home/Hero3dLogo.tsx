@@ -25,11 +25,9 @@ export const Hero3dLogo: React.FC = () => {
       powerPreference: 'high-performance',
     });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMappingExposure = 1.08;
     container.appendChild(renderer.domElement);
 
     // 2. High-End Studio Environment Map for Authentic Glass Refraction & Reflections
@@ -63,8 +61,8 @@ export const Hero3dLogo: React.FC = () => {
     const extrudeSettings1 = {
       depth: depth1,
       bevelEnabled: true,
-      bevelSegments: 8,
-      steps: 2,
+      bevelSegments: 4,
+      steps: 1,
       bevelSize: 2.2,
       bevelThickness: 2.2,
     };
@@ -72,8 +70,8 @@ export const Hero3dLogo: React.FC = () => {
     const extrudeSettings2 = {
       depth: depth2,
       bevelEnabled: true,
-      bevelSegments: 8,
-      steps: 2,
+      bevelSegments: 4,
+      steps: 1,
       bevelSize: 2.2,
       bevelThickness: 2.2,
     };
@@ -89,47 +87,41 @@ export const Hero3dLogo: React.FC = () => {
     geom1.computeVertexNormals();
     geom2.computeVertexNormals();
 
-    // 4. Physical Colored Liquid Glass Materials with Authentic Corporate Saturated Depth
+    // 4. Physical Colored Liquid Glass Materials optimized for smooth 60fps performance
     // Ribbon 1: Luminous Electric Cyan / Azure Liquid Glass
     const cyanGlassMaterial = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#00B4D8'),          // Vibrant electric cyan-blue body color
-      emissive: new THREE.Color('#007799'),       // Subtle internal liquid caustics glow
-      emissiveIntensity: 0.28,
-      transmission: 0.52,                         // Balanced 52% glass refraction + 48% rich vivid cyan color
-      opacity: 1.0,
+      color: new THREE.Color('#00B4D8'),
+      emissive: new THREE.Color('#006B8F'),
+      emissiveIntensity: 0.25,
+      opacity: 0.92,
       transparent: true,
-      roughness: 0.06,                            // Ultra-smooth liquid glass finish
-      metalness: 0.04,
-      ior: 1.52,                                  // Optical crown glass
-      thickness: 6.5,                             // Rich volumetric depth
-      attenuationColor: new THREE.Color('#0096C7'), // Azure light absorption in core
-      attenuationDistance: 5.0,                   // Clear sparkling edges, deep electric cyan inside
+      roughness: 0.06,
+      metalness: 0.14,
+      ior: 1.52,
+      reflectivity: 1.0,
+      envMapIntensity: 1.45,
       specularIntensity: 1.5,
-      specularColor: new THREE.Color('#FFFFFF'),  // Crisp white diamond specular glints
-      clearcoat: 1.0,                             // Dual-layer glossy lacquer sheen
+      specularColor: new THREE.Color('#FFFFFF'),
+      clearcoat: 1.0,
       clearcoatRoughness: 0.03,
-      dispersion: 0.08,                           // Subtle chromatic prism refraction
     });
 
     // Ribbon 2: Deep Corporate Sapphire Navy Liquid Glass
     const navyGlassMaterial = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#1B365D'),          // USolve corporate navy / sapphire
-      emissive: new THREE.Color('#0C1C36'),       // Deep corporate core glow
+      color: new THREE.Color('#1B365D'),
+      emissive: new THREE.Color('#0C1C36'),
       emissiveIntensity: 0.22,
-      transmission: 0.45,                         // 45% glass transmission: deep sapphire body with clear highlights
-      opacity: 1.0,
+      opacity: 0.96,
       transparent: true,
       roughness: 0.07,
-      metalness: 0.06,
+      metalness: 0.18,
       ior: 1.55,
-      thickness: 7.5,
-      attenuationColor: new THREE.Color('#0F172A'), // Rich navy light absorption
-      attenuationDistance: 4.5,                   // Deep ocean sapphire in volume, crystalline bevels
+      reflectivity: 1.0,
+      envMapIntensity: 1.35,
       specularIntensity: 1.6,
-      specularColor: new THREE.Color('#93C5FD'),  // Soft cyan/blue specular reflection on bevels
+      specularColor: new THREE.Color('#93C5FD'),
       clearcoat: 1.0,
       clearcoatRoughness: 0.04,
-      dispersion: 0.06,
     });
 
     // 5. Create Model Group and position ribbons with authentic interlocking 3D depth
@@ -219,10 +211,16 @@ export const Hero3dLogo: React.FC = () => {
     });
     resizeObserver.observe(container);
 
-    // 8. Animation Render Loop with Fluid Breathing & Caustic Shimmer
+    // 8. Animation Render Loop with Offscreen/Visibility Pause for Low CPU/GPU Usage
     const clock = new THREE.Clock();
+    let isInView = true;
+    let isDisposed = false;
 
     const animate = () => {
+      if (isDisposed || !isInView || document.hidden) {
+        animId = 0;
+        return;
+      }
       animId = requestAnimationFrame(animate);
 
       const elapsedTime = clock.getElapsedTime();
@@ -245,11 +243,34 @@ export const Hero3dLogo: React.FC = () => {
       renderer.render(scene, camera);
     };
 
+    const startLoop = () => {
+      if (!animId && !isDisposed && isInView && !document.hidden) {
+        animate();
+      }
+    };
+
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        isInView = entries[0]?.isIntersecting ?? true;
+        if (isInView) startLoop();
+      },
+      { threshold: 0.01 }
+    );
+    visibilityObserver.observe(container);
+
+    const handleVisibilityChange = () => {
+      if (!document.hidden) startLoop();
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
     animate();
 
     // Cleanup on unmount
     return () => {
-      cancelAnimationFrame(animId);
+      isDisposed = true;
+      if (animId) cancelAnimationFrame(animId);
+      visibilityObserver.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('mousemove', handlePointerMove);
       window.removeEventListener('touchmove', handlePointerMove);
       window.removeEventListener('resize', handleResize);

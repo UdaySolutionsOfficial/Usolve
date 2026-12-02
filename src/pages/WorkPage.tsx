@@ -32,7 +32,7 @@ export const WorkPage: React.FC = () => {
 
   const filterButtons = [
     { id: 'all', label: `All Projects (${PROJECTS_DATA.length})` },
-    { id: 'apps', label: 'Web Applications & Systems' },
+    { id: 'apps', label: 'Web Apps, Education & 3D' },
     { id: 'fitness', label: 'Fitness & Gyms' },
     { id: 'retail', label: 'Retail & Dining' },
     { id: 'archive', label: 'Studio Archive' },
@@ -42,9 +42,12 @@ export const WorkPage: React.FC = () => {
     if (activeFilter === 'all') return true;
     if (activeFilter === 'apps') {
       return (
+        project.id === 'infotech-computers' ||
+        project.id === '3d-wedding-website' ||
         project.id === 'surya-school-bus-tracking' ||
         project.category.toLowerCase().includes('app') ||
-        project.category.toLowerCase().includes('systems')
+        project.category.toLowerCase().includes('systems') ||
+        project.category.toLowerCase().includes('3d')
       );
     }
     if (activeFilter === 'fitness') {
@@ -74,7 +77,7 @@ export const WorkPage: React.FC = () => {
       '@type': 'CreativeWork',
       name: p.name,
       description: p.shortSummary,
-      url: p.liveUrl,
+      url: p.liveUrl || `${siteUrl}/work?project=${p.id}`,
     })),
   };
 

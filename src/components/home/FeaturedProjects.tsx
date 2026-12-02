@@ -8,12 +8,13 @@ import {
   Lock,
   ArrowUpRight,
   Layers,
+  ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
 import { PROJECTS_DATA } from '../../data/projects';
 import { ProjectItem } from '../../types';
 
-// The 3 exact featured projects requested by the user
+// Featured showcase projects on the homepage stacking deck
 const TARGET_PROJECT_IDS = ['diyasnduas', 'surya-school-bus-tracking', 'sn-olympia-fitness-gym'];
 
 // The archive projects displayed in the 4th CTA card mosaic
@@ -36,6 +37,28 @@ const ProjectStackCard: React.FC<ProjectStackCardProps> = ({ project, index, tot
   const [glarePos, setGlarePos] = useState({ x: 50, y: 50 });
   const [isHovered, setIsHovered] = useState(false);
 
+  const images =
+    project.galleryImages && project.galleryImages.length > 0
+      ? project.galleryImages
+      : project.imageSrc
+      ? [project.imageSrc]
+      : [];
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  const nextSlide = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (images.length <= 1) return;
+    setActiveSlide((prev) => (prev + 1) % images.length);
+  };
+
+  const prevSlide = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (images.length <= 1) return;
+    setActiveSlide((prev) => (prev - 1 + images.length) % images.length);
+  };
+
   // Scroll tracking for stacking scale & depth
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -52,7 +75,9 @@ const ProjectStackCard: React.FC<ProjectStackCardProps> = ({ project, index, tot
   const opacity = useTransform(scrollYProgress, [0, 0.85, 1], [1, 0.95, 0.82]);
 
   // Clean domain display
-  const cleanDomain = project.liveUrl.replace('https://', '').replace(/\/$/, '');
+  const cleanDomain = project.liveUrl
+    ? project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
+    : 'Client Showcase';
 
   // 3D Tilt & Glare handler for desktop hover
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -141,41 +166,54 @@ const ProjectStackCard: React.FC<ProjectStackCardProps> = ({ project, index, tot
             </div>
 
             {/* Center: Domain Pill with external link */}
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-brand-border/70 hover:border-brand-blue/50 text-[11px] sm:text-xs font-mono text-brand-navy transition-colors truncate max-w-[200px] sm:max-w-xs shadow-2xs group/link"
-              title={`Open live site: ${cleanDomain}`}
-            >
-              <Lock className="w-3 h-3 text-emerald-600 shrink-0" />
-              <span className="truncate">{cleanDomain}</span>
-              <ArrowUpRight className="w-3 h-3 text-brand-slate group-hover/link:text-brand-blue shrink-0 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-            </a>
+            {project.liveUrl ? (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-brand-border/70 hover:border-brand-blue/50 text-[11px] sm:text-xs font-mono text-brand-navy transition-colors truncate max-w-[200px] sm:max-w-xs shadow-2xs group/link"
+                title={`Open live site: ${cleanDomain}`}
+              >
+                <Lock className="w-3 h-3 text-emerald-600 shrink-0" />
+                <span className="truncate">{cleanDomain}</span>
+                <ArrowUpRight className="w-3 h-3 text-brand-slate group-hover/link:text-brand-blue shrink-0 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+              </a>
+            ) : (
+              <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-brand-border/70 text-[11px] sm:text-xs font-mono text-brand-navy truncate max-w-[200px] sm:max-w-xs shadow-2xs">
+                <Layers className="w-3 h-3 text-brand-blue shrink-0" />
+                <span className="truncate">{cleanDomain}</span>
+              </div>
+            )}
 
-            {/* Right: Live Production Pill */}
+            {/* Right: Slide Counter / Live Production Pill */}
             <div className="flex items-center gap-2">
+              {images.length > 1 && (
+                <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-mono font-semibold text-brand-navy bg-white px-2 py-0.5 rounded-full border border-brand-border/70">
+                  {activeSlide + 1}/{images.length}
+                </span>
+              )}
               <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 sm:px-2.5 py-0.5 rounded-full border border-emerald-200/60">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="hidden sm:inline">Live Production</span>
-                <span className="sm:hidden">Live</span>
+                <span className="hidden sm:inline">{project.liveUrl ? 'Live Production' : 'Verified Build'}</span>
+                <span className="sm:hidden">{project.liveUrl ? 'Live' : 'Verified'}</span>
               </span>
             </div>
           </div>
 
-          {/* Main Visual Thumbnail Area: Focused, High-Impact Screenshot */}
+          {/* Main Visual Thumbnail / Carousel Area */}
           <div className="relative aspect-[16/10] sm:aspect-[16/9] md:aspect-[2/1] lg:aspect-[2.2/1] bg-slate-900/5 overflow-hidden group/thumb">
             <img
-              src={project.imageSrc}
-              alt={`${project.name} live preview`}
+              src={images[activeSlide] || project.imageSrc}
+              alt={`${project.name} screen ${activeSlide + 1}`}
               width="1200"
               height="600"
               loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover/thumb:scale-104"
             />
 
             {/* Subtle glass lighting overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/5 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/5 pointer-events-none" />
 
             {/* Clickable Hover Overlay to View Details */}
             <Link
@@ -188,6 +226,47 @@ const ProjectStackCard: React.FC<ProjectStackCardProps> = ({ project, index, tot
                 <ArrowRight className="w-4 h-4 text-brand-blue" />
               </span>
             </Link>
+
+            {/* Carousel Controls */}
+            {images.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={prevSlide}
+                  aria-label="Previous project slide"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-white/90 hover:bg-white text-brand-navy shadow-lg transition-all hover:scale-110 active:scale-95"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={nextSlide}
+                  aria-label="Next project slide"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-white/90 hover:bg-white text-brand-navy shadow-lg transition-all hover:scale-110 active:scale-95"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+                <div className="absolute bottom-3 inset-x-0 z-20 flex items-center justify-center gap-1.5">
+                  {images.map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setActiveSlide(i);
+                      }}
+                      aria-label={`Go to slide ${i + 1}`}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${
+                        i === activeSlide
+                          ? 'w-6 bg-white shadow'
+                          : 'w-2 bg-white/60 hover:bg-white/90'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
           </div>
 
           {/* Simple, Professional Bottom Bar: ONLY Title, Category, and Small View Details CTA */}
@@ -211,15 +290,17 @@ const ProjectStackCard: React.FC<ProjectStackCardProps> = ({ project, index, tot
                 <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
               </Link>
 
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center p-2 sm:p-2.5 rounded-lg bg-brand-bg-alt hover:bg-brand-blue-light text-brand-slate hover:text-brand-blue border border-brand-border/80 transition-colors"
-                title={`Visit ${project.name} live`}
-              >
-                <ExternalLink className="w-4 h-4" />
-              </a>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center p-2 sm:p-2.5 rounded-lg bg-brand-bg-alt hover:bg-brand-blue-light text-brand-slate hover:text-brand-blue border border-brand-border/80 transition-colors"
+                  title={`Visit ${project.name} live`}
+                >
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -450,7 +531,7 @@ export const FeaturedProjects: React.FC = () => {
               to="/work"
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-brand-bg-alt text-brand-navy text-sm font-semibold border border-brand-border hover:border-brand-blue/40 shadow-xs hover:shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 group"
             >
-              <span>Explore All 7 Projects</span>
+              <span>Explore All {PROJECTS_DATA.length} Projects</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </motion.div>

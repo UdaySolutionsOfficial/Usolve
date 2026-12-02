@@ -75,7 +75,7 @@ export const ROUTE_SEO: Record<string, PageSeoProps> = {
       'Explore live production websites and custom software solutions engineered by USolve. Verified client projects including DiyasNduas, Surya School Bus Tracking PWA, SN Olympia Fitness, DS Fitness, and Priyanka Jewellery.',
     path: '/work',
     keywords:
-      'USolve work, USolve portfolio, DiyasNduas, Surya School Bus Tracking, SN Olympia Fitness Gym, DS Fitness Zone, Priyanka Jewellery, Rio Unlimited Restaurant, Uday Solutions Portfolio, live website case studies, best web designs 2026 2027, Uday Kiran Tippani',
+      'USolve work, USolve portfolio, Infotech Computers Website, 3D Wedding Website, DiyasNduas, Surya School Bus Tracking, SN Olympia Fitness Gym, DS Fitness Zone, Priyanka Jewellery, Rio Unlimited Restaurant, Uday Solutions Portfolio, live website case studies, best web designs 2026 2027, Uday Kiran Tippani',
     ogType: 'website',
   },
   about: {

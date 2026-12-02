@@ -46,19 +46,19 @@ export const InitialPageLoader: React.FC = () => {
     setIsVisible(true);
     document.body.style.overflow = 'hidden';
 
-    // Sequence Choreography (Calibrated to reference video):
-    // 0ms: Black screen with faint metallic logo outline
-    // 150ms: Liquid luminous fill rises from bottom to top
+    // Snappy Sequence Choreography (~2.35s total, matching reference animation):
+    // 0ms: Dark screen with faint metallic logo outline
+    // 60ms: Liquid luminous fill rises from bottom to top (0.75s)
     const t1 = setTimeout(() => {
       setStage('filling');
-    }, 150);
+    }, 60);
 
-    // 1500ms: Fill reaches 100%, specular flash sweeps, and company name & tagline reveal
+    // 820ms: Fill reaches 100%, specular flash sweeps, and company name & tagline reveal
     const t2 = setTimeout(() => {
       setStage('revealed');
-    }, 1500);
+    }, 820);
 
-    // 3200ms: Measure navbar position and start smooth morph to navbar
+    // 1750ms: Measure navbar position, unlock scroll, and smoothly morph to navbar
     const t3 = setTimeout(() => {
       const navLogo = document.getElementById('navbar-brand-logo');
       const centerX = window.innerWidth / 2;
@@ -66,7 +66,6 @@ export const InitialPageLoader: React.FC = () => {
 
       if (navLogo) {
         const navRect = navLogo.getBoundingClientRect();
-        // Target is the center of the navbar logo element
         const targetX = navRect.left + navRect.width / 2 - centerX;
         const targetY = navRect.top + navRect.height / 2 - centerY;
         const targetScale = Math.min(1, Math.max(0.42, navRect.height / 76));
@@ -80,13 +79,14 @@ export const InitialPageLoader: React.FC = () => {
           scale: isMobile ? 0.45 : 0.5,
         });
       }
+      document.body.style.overflow = '';
       setStage('morphing');
-    }, 3200);
+    }, 1750);
 
-    // 4100ms: Complete handoff, set session flag, unmount overlay
+    // 2350ms: Complete handoff, set session flag, unmount overlay
     const t4 = setTimeout(() => {
       completeIntro();
-    }, 4150);
+    }, 2350);
 
     // Escape key listener to skip
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -130,7 +130,7 @@ export const InitialPageLoader: React.FC = () => {
                   ? 0.75
                   : 0
                 : 1,
-            transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+            transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
           }}
           exit={{ opacity: 0, transition: { duration: 0.25 } }}
           className="fixed inset-0 z-[9999] pointer-events-none flex items-center justify-center select-none overflow-hidden"
@@ -172,7 +172,7 @@ export const InitialPageLoader: React.FC = () => {
                         ? 1
                         : [1, 1, 0],
                     transition: {
-                      duration: 0.85,
+                      duration: 0.58,
                       times: [0, 0.75, 1],
                       ease: [0.22, 1, 0.36, 1],
                     },
@@ -213,7 +213,7 @@ export const InitialPageLoader: React.FC = () => {
                       : 'inset(0% 0% 0% 0%)',
                 }}
                 transition={{
-                  duration: 1.05,
+                  duration: 0.75,
                   ease: [0.25, 1, 0.5, 1],
                 }}
                 className="relative w-full h-full flex items-center justify-center overflow-hidden"
@@ -234,7 +234,7 @@ export const InitialPageLoader: React.FC = () => {
                     top: stage === 'initial' ? '100%' : '0%',
                     opacity: stage === 'revealed' || stage === 'morphing' ? 0 : 1,
                   }}
-                  transition={{ duration: 1.05, ease: [0.25, 1, 0.5, 1] }}
+                  transition={{ duration: 0.75, ease: [0.25, 1, 0.5, 1] }}
                   className="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-cyan-300 to-transparent shadow-[0_0_14px_#38bdf8]"
                 />
               </motion.div>
@@ -260,7 +260,7 @@ export const InitialPageLoader: React.FC = () => {
                   : { opacity: 0, x: -25, filter: 'blur(12px)' }
               }
               transition={{
-                duration: 0.75,
+                duration: 0.5,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="flex flex-col justify-center whitespace-nowrap"

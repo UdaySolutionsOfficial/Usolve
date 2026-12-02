@@ -68,7 +68,7 @@ export const COMPANY_INFO = {
     {
       name: 'Uday Kiran Tippani',
       role: 'Founder & CEO',
-      image: '/assets/founder/founder-uday-kiran.png',
+      image: '/assets/founder/founder-uday-kiran.webp',
       initials: 'UK',
       bio: 'Leading USolve with a focus on full-stack software development, web systems architecture, and turning real-world business challenges into practical digital products.',
       focusAreas: ['Software Architecture', 'Full-Stack Development', 'Product Direction'],

@@ -74,6 +74,8 @@ export const AboutPreview: React.FC = () => {
                       <img
                         src={founder.image}
                         alt={founder.name}
+                        loading="lazy"
+                        decoding="async"
                         className="w-14 h-14 rounded-xl object-cover object-top border border-brand-border/80 shadow-xs shrink-0 bg-brand-bg-alt"
                         onError={(e) => {
                           (e.target as HTMLElement).style.display = 'none';

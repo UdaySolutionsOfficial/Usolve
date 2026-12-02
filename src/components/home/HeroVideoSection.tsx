@@ -318,19 +318,17 @@ export const HeroVideoSection: React.FC = () => {
 
               <video
                 ref={videoRef}
-                autoPlay
                 loop
                 muted={isMuted}
                 playsInline
-                preload="auto"
+                preload="none"
+                poster="/videos/usolve-hero-poster.jpg"
                 onTimeUpdate={handleTimeUpdate}
                 onLoadedMetadata={handleLoadedMetadata}
                 className="w-full h-full object-cover select-none pointer-events-none"
                 aria-label="USolve Corporate Product and Solutions Video Reel"
               >
-                {/* Clean web-safe slug and original filename sources */}
                 <source src="/videos/usolve-hero-video.mp4" type="video/mp4" />
-                <source src="/videos/USOLVE%20HERO%20VIDEO_.mp4" type="video/mp4" />
                 Your browser does not support HTML5 video playback.
               </video>
 

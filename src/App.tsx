@@ -3,11 +3,11 @@ import { Routes, Route } from 'react-router-dom';
 import { Layout } from './components/layout/Layout';
 import { ScrollToTop } from './components/common/ScrollToTop';
 import { InitialPageLoader } from './components/common/InitialPageLoader';
+import { HomePage } from './pages/HomePage';
 import { Button } from './components/common/Button';
 import { ArrowLeft, HelpCircle, Loader2 } from 'lucide-react';
 
-// Code-split pages for performance optimization
-const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+// Code-split secondary routes for faster initial homepage load
 const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
 const WorkPage = lazy(() => import('./pages/WorkPage').then((m) => ({ default: m.WorkPage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));

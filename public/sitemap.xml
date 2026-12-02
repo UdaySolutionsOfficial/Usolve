@@ -39,6 +39,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
+      <image:loc>https://usolve.in/assets/projects/gallery/infotech-1.jpg</image:loc>
+      <image:title>Infotech Computers Website engineered by USolve</image:title>
+      <image:caption>Computer education portal and digital services collaboration built for Infotech Computers Nidadavolu</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://usolve.in/assets/projects/gallery/wedding-1.jpg</image:loc>
+      <image:title>3D Wedding Website Experience by USolve</image:title>
+      <image:caption>Interactive Three.js 3D scroll-driven wedding invitation for Srinu &amp; Madhavi</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://usolve.in/assets/projects/gallery/diyasnduas-1.png</image:loc>
       <image:title>DiyasNduas E-Commerce Platform engineered by USolve</image:title>
       <image:caption>Custom e-commerce web platform and responsive online catalog for DiyasNduas</image:caption>

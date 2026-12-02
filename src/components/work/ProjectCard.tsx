@@ -44,7 +44,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   const [glarePos, setGlarePos] = useState({ x: 50, y: 50 });
   const [isHovered, setIsHovered] = useState(false);
 
-  const cleanDomain = project.liveUrl.replace('https://', '').replace(/\/$/, '');
+  const cleanDomain = project.liveUrl
+    ? project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
+    : 'Client Showcase';
 
   // 3D Tilt Handler for Desktop Hover
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -130,17 +132,24 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
         </div>
 
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-brand-border/80 hover:border-brand-blue/50 text-[11px] font-mono text-brand-navy transition-colors truncate max-w-[180px] shadow-2xs group/link"
-          title={`Visit ${cleanDomain}`}
-        >
-          <Lock className="w-3 h-3 text-emerald-600 shrink-0" />
-          <span className="truncate">{cleanDomain}</span>
-          <ArrowUpRight className="w-3 h-3 text-brand-slate group-hover/link:text-brand-blue shrink-0 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-        </a>
+        {project.liveUrl ? (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-brand-border/80 hover:border-brand-blue/50 text-[11px] font-mono text-brand-navy transition-colors truncate max-w-[180px] shadow-2xs group/link"
+            title={`Visit ${cleanDomain}`}
+          >
+            <Lock className="w-3 h-3 text-emerald-600 shrink-0" />
+            <span className="truncate">{cleanDomain}</span>
+            <ArrowUpRight className="w-3 h-3 text-brand-slate group-hover/link:text-brand-blue shrink-0 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+          </a>
+        ) : (
+          <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-brand-border/80 text-[11px] font-mono text-brand-navy truncate max-w-[180px] shadow-2xs">
+            <Lock className="w-3 h-3 text-brand-blue shrink-0" />
+            <span className="truncate">{cleanDomain}</span>
+          </div>
+        )}
 
         {/* Gallery Screen Counter */}
         <div className="flex items-center gap-1 text-[11px] font-semibold text-brand-slate bg-brand-bg-alt px-2 py-0.5 rounded-full border border-brand-border/70">
@@ -203,9 +212,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           {/* Subtle Glass Gradient Lighting */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
 
-          {/* Gallery Navigation Chevrons on Hover */}
+          {/* Gallery Navigation Chevrons */}
           {images.length > 1 && (
-            <div className="absolute inset-0 flex items-center justify-between px-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+            <div className="absolute inset-0 flex items-center justify-between px-2 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
               <button
                 type="button"
                 onClick={prevImage}
@@ -227,14 +236,20 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
           {/* Bottom Dot Indicators */}
           {images.length > 1 && (
-            <div className="absolute bottom-2 inset-x-0 flex items-center justify-center gap-1.5 pointer-events-none">
+            <div className="absolute bottom-2 inset-x-0 flex items-center justify-center gap-1.5 z-10">
               {images.map((_, i) => (
-                <span
+                <button
                   key={i}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveImgIndex(i);
+                  }}
+                  aria-label={`View screen ${i + 1}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                     i === activeImgIndex
                       ? 'w-5 bg-white shadow-xs'
-                      : 'w-1.5 bg-white/60 hover:bg-white/80'
+                      : 'w-1.5 bg-white/60 hover:bg-white/90'
                   }`}
                 />
               ))}
@@ -266,16 +281,30 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform" />
           </button>
 
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-lg bg-brand-bg-alt hover:bg-brand-blue-light text-brand-navy hover:text-brand-blue text-xs font-medium border border-brand-border/80 transition-colors"
-            title={`Open ${project.name} in a new tab`}
-          >
-            <span className="hidden sm:inline">Live Site</span>
-            <ExternalLink className="w-3.5 h-3.5 text-brand-slate group-hover:text-brand-blue" />
-          </a>
+          {project.liveUrl ? (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-lg bg-brand-bg-alt hover:bg-brand-blue-light text-brand-navy hover:text-brand-blue text-xs font-medium border border-brand-border/80 transition-colors"
+              title={`Open ${project.name} in a new tab`}
+            >
+              <span className="hidden sm:inline">Live Site</span>
+              <ExternalLink className="w-3.5 h-3.5 text-brand-slate group-hover:text-brand-blue" />
+            </a>
+          ) : (
+            onOpenDetails && (
+              <button
+                type="button"
+                onClick={() => onOpenDetails(project)}
+                className="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-lg bg-brand-bg-alt hover:bg-brand-blue-light text-brand-navy hover:text-brand-blue text-xs font-medium border border-brand-border/80 transition-colors"
+                title={`View ${project.name} full gallery`}
+              >
+                <span className="hidden sm:inline">Gallery</span>
+                <Layers className="w-3.5 h-3.5 text-brand-blue" />
+              </button>
+            )
+          )}
         </div>
       </div>
 
@@ -363,17 +392,30 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
         {/* Ripple Panel Action Footer */}
         <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2 relative z-10">
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white text-xs font-bold shadow-md shadow-brand-blue/40 transition-all duration-200"
-          >
-            <span>Visit Live Platform</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+          {project.liveUrl ? (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white text-xs font-bold shadow-md shadow-brand-blue/40 transition-all duration-200"
+            >
+              <span>Visit Live Platform</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          ) : (
+            onOpenDetails && (
+              <button
+                type="button"
+                onClick={() => onOpenDetails(project)}
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white text-xs font-bold shadow-md shadow-brand-blue/40 transition-all duration-200"
+              >
+                <span>Open Full Gallery ({images.length})</span>
+                <Layers className="w-3.5 h-3.5" />
+              </button>
+            )
+          )}
 
-          {onOpenDetails && (
+          {project.liveUrl && onOpenDetails && (
             <button
               type="button"
               onClick={() => onOpenDetails(project)}

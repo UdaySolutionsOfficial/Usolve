@@ -9,11 +9,11 @@ export const PROJECTS_DATA: ProjectItem[] = [
     shortSummary:
       'A dedicated e-commerce web platform designed for DiyasNduas, featuring organized product collections, clean product showcases, and a streamlined mobile shopping interface.',
     liveUrl: 'https://diyasnduas.com/',
-    imageSrc: '/assets/projects/gallery/diyasnduas-1.png',
+    imageSrc: '/assets/projects/gallery/diyasnduas-1.webp',
     galleryImages: [
-      '/assets/projects/gallery/diyasnduas-1.png',
-      '/assets/projects/gallery/diyasnduas-2.png',
-      '/assets/projects/gallery/diyasnduas-3.png',
+      '/assets/projects/gallery/diyasnduas-1.webp',
+      '/assets/projects/gallery/diyasnduas-2.webp',
+      '/assets/projects/gallery/diyasnduas-3.webp',
     ],
     techStack: ['E-Commerce Architecture', 'Responsive UI', 'Product Catalog', 'Mobile First'],
     verifiedDetails: [
@@ -31,11 +31,11 @@ export const PROJECTS_DATA: ProjectItem[] = [
     shortSummary:
       'A progressive school bus transit tracking and route monitoring web application developed for Surya E.M. High School to provide dependable real-time bus location visibility.',
     liveUrl: 'https://surya-school-bus-tracking.web.app/',
-    imageSrc: '/assets/projects/gallery/surya-1.png',
+    imageSrc: '/assets/projects/gallery/surya-1.webp',
     galleryImages: [
-      '/assets/projects/gallery/surya-1.png',
-      '/assets/projects/gallery/surya-2.png',
-      '/assets/projects/gallery/surya-3.png',
+      '/assets/projects/gallery/surya-1.webp',
+      '/assets/projects/gallery/surya-2.webp',
+      '/assets/projects/gallery/surya-3.webp',
     ],
     techStack: ['PWA', 'JavaScript', 'Real-Time Sync', 'Web Location APIs'],
     verifiedDetails: [
@@ -53,10 +53,10 @@ export const PROJECTS_DATA: ProjectItem[] = [
     shortSummary:
       'A clean, modern commercial fitness club website built for S.N. Olympia Fitness Gym to display facility amenities, training schedules, and local membership inquiries.',
     liveUrl: 'https://snolympiafitnessgym.vercel.app/',
-    imageSrc: '/assets/projects/gallery/sn-olympia-1.png',
+    imageSrc: '/assets/projects/gallery/sn-olympia-1.webp',
     galleryImages: [
-      '/assets/projects/gallery/sn-olympia-1.png',
-      '/assets/projects/gallery/sn-olympia-2.png',
+      '/assets/projects/gallery/sn-olympia-1.webp',
+      '/assets/projects/gallery/sn-olympia-2.webp',
     ],
     techStack: ['React', 'Modern UI', 'Local SEO', 'Responsive Design'],
     verifiedDetails: [
@@ -74,10 +74,10 @@ export const PROJECTS_DATA: ProjectItem[] = [
     shortSummary:
       'A strong and energetic web experience created for DS Fitness Zone, presenting training programs, gym equipment highlights, and convenient inquiry points.',
     liveUrl: 'https://ds-fitness-zone.vercel.app/',
-    imageSrc: '/assets/projects/gallery/ds-fitness-1.png',
+    imageSrc: '/assets/projects/gallery/ds-fitness-1.webp',
     galleryImages: [
-      '/assets/projects/gallery/ds-fitness-1.png',
-      '/assets/projects/gallery/ds-fitness-2.png',
+      '/assets/projects/gallery/ds-fitness-1.webp',
+      '/assets/projects/gallery/ds-fitness-2.webp',
     ],
     techStack: ['Modern Frontend', 'Responsive Layout', 'Lead Capture', 'Fast Performance'],
     verifiedDetails: [
@@ -95,10 +95,10 @@ export const PROJECTS_DATA: ProjectItem[] = [
     shortSummary:
       'An elegant digital showcase and product catalog for Priyanka Jewellery, presenting curated jewellery collections, craftsmanship highlights, and direct store contact.',
     liveUrl: 'https://priyanka-jewellery.vercel.app/',
-    imageSrc: '/assets/projects/gallery/priyanka-1.png',
+    imageSrc: '/assets/projects/gallery/priyanka-1.webp',
     galleryImages: [
-      '/assets/projects/gallery/priyanka-1.png',
-      '/assets/projects/gallery/priyanka-2.png',
+      '/assets/projects/gallery/priyanka-1.webp',
+      '/assets/projects/gallery/priyanka-2.webp',
     ],
     techStack: ['Web Catalog', 'High-Res Galleries', 'Visual Branding', 'Responsive Layout'],
     verifiedDetails: [
@@ -127,6 +127,53 @@ export const PROJECTS_DATA: ProjectItem[] = [
     isFeatured: true,
   },
   {
+    id: 'infotech-computers',
+    name: 'Infotech Computers Website',
+    category: 'Education & Institutional Web',
+    tagline: 'Computer Education & Digital Services Collaboration Portal',
+    shortSummary:
+      'An institutional web platform built for Infotech Computers (Est. 2010, Nidadavolu) featuring course programs, an embedded institute video showcase, WhatsApp enquiries, and a collaborative Digital Services portal with USolve.',
+    liveUrl: 'https://infotechcomputers.vercel.app/',
+    imageSrc: '/assets/projects/gallery/infotech-1.jpg',
+    galleryImages: [
+      '/assets/projects/gallery/infotech-1.jpg',
+      '/assets/projects/gallery/infotech-2.jpg',
+      '/assets/projects/gallery/infotech-3.jpg',
+    ],
+    techStack: ['React', 'Tailwind CSS', 'Responsive UI', 'WhatsApp Integration'],
+    verifiedDetails: [
+      'Structured academic showcase highlighting courses, programming tracks, and 16+ years of legacy',
+      'Embedded YouTube institute update, founder spotlight for N. Srinivas Sir, and instant WhatsApp enquiry',
+      'Dedicated Digital Services hub created in technical collaboration with USolve',
+    ],
+    isFeatured: false,
+  },
+  {
+    id: '3d-wedding-website',
+    name: '3D Wedding Website',
+    category: '3D Web Experience & Storytelling',
+    tagline: 'Srinu & Madhavi — Interactive 3D Invitation Experience',
+    shortSummary:
+      'An interactive Three.js 3D scroll-driven wedding invitation for Srinu & Madhavi featuring floating sky lanterns, a 3D South Indian temple courtyard, spatial photo gallery, live countdown with calendar export, celebration cards, and a thousand-lamps finale.',
+    liveUrl: 'https://wedding-invitation3-d.vercel.app/',
+    imageSrc: '/assets/projects/gallery/wedding-1.jpg',
+    galleryImages: [
+      '/assets/projects/gallery/wedding-1.jpg',
+      '/assets/projects/gallery/wedding-2.jpg',
+      '/assets/projects/gallery/wedding-3.jpg',
+      '/assets/projects/gallery/wedding-4.jpg',
+      '/assets/projects/gallery/wedding-5.jpg',
+      '/assets/projects/gallery/wedding-6.jpg',
+    ],
+    techStack: ['Three.js / WebGL', 'Interactive 3D', 'Scroll Choreography', 'Calendar Sync'],
+    verifiedDetails: [
+      'Scroll-choreographed 3D temple courtyard, floating sky lanterns, and ambient sound toggle',
+      'Spatial photo gallery, live wedding countdown timer, and one-click Google Calendar & .ics export',
+      'Celebration itinerary cards (Engagement, Haldi, Ceremony, Reception) and 1,000-lamps water finale',
+    ],
+    isFeatured: false,
+  },
+  {
     id: 'uday-solutions-portfolio',
     name: 'Uday Solutions Portfolio',
     category: 'Studio Archive & Predecessor',
@@ -134,10 +181,10 @@ export const PROJECTS_DATA: ProjectItem[] = [
     shortSummary:
       'The foundational portfolio and interactive technology showcase that served as the creative predecessor leading to the establishment of USolve.',
     liveUrl: 'https://uday-solutions.onrender.com/',
-    imageSrc: '/assets/projects/gallery/uday-1.png',
+    imageSrc: '/assets/projects/gallery/uday-1.webp',
     galleryImages: [
-      '/assets/projects/gallery/uday-1.png',
-      '/assets/projects/gallery/uday-2.png',
+      '/assets/projects/gallery/uday-1.webp',
+      '/assets/projects/gallery/uday-2.webp',
     ],
     techStack: ['3D Web Graphics', 'Interactive Design', 'Creative Coding', 'Portfolio Archive'],
     verifiedDetails: [
