@@ -54,6 +54,7 @@ export const ServicesPage: React.FC = () => {
         title={ROUTE_SEO.services.title}
         description={ROUTE_SEO.services.description}
         path={ROUTE_SEO.services.path}
+        ogImage={ROUTE_SEO.services.ogImage}
         keywords={ROUTE_SEO.services.keywords}
         breadcrumbs={[
           { name: 'Home', path: '/' },

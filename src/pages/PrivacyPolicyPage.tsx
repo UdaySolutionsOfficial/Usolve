@@ -14,6 +14,7 @@ export const PrivacyPolicyPage: React.FC = () => {
         title={ROUTE_SEO.privacyPolicy.title}
         description={ROUTE_SEO.privacyPolicy.description}
         path={ROUTE_SEO.privacyPolicy.path}
+        ogImage={ROUTE_SEO.privacyPolicy.ogImage}
         keywords={ROUTE_SEO.privacyPolicy.keywords}
         breadcrumbs={[
           { name: 'Home', path: '/' },

@@ -275,6 +275,7 @@ export const ContactPage: React.FC = () => {
         title={ROUTE_SEO.contact.title}
         description={ROUTE_SEO.contact.description}
         path={ROUTE_SEO.contact.path}
+        ogImage={ROUTE_SEO.contact.ogImage}
         keywords={ROUTE_SEO.contact.keywords}
         breadcrumbs={[
           { name: 'Home', path: '/' },

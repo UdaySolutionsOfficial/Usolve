@@ -26,6 +26,7 @@ export const AboutPage: React.FC = () => {
         title={ROUTE_SEO.about.title}
         description={ROUTE_SEO.about.description}
         path={ROUTE_SEO.about.path}
+        ogImage={ROUTE_SEO.about.ogImage}
         keywords={ROUTE_SEO.about.keywords}
         breadcrumbs={[
           { name: 'Home', path: '/' },

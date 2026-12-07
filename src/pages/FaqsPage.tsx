@@ -43,6 +43,7 @@ export const FaqsPage: React.FC = () => {
         title={ROUTE_SEO.faqs.title}
         description={ROUTE_SEO.faqs.description}
         path={ROUTE_SEO.faqs.path}
+        ogImage={ROUTE_SEO.faqs.ogImage}
         keywords={ROUTE_SEO.faqs.keywords}
         breadcrumbs={[
           { name: 'Home', path: '/' },
