@@ -158,6 +158,15 @@ export const ContactPage: React.FC = () => {
 
     if (!validate()) return;
 
+    // Turnstile check when site key is configured
+    if (turnstileSiteKey && !turnstileToken) {
+      setErrors((prev) => ({
+        ...prev,
+        turnstile: 'Please complete the Cloudflare security verification below.',
+      }));
+      return;
+    }
+
     // Honeypot spam defense (checks both React state and DOM form element)
     const domGotcha = (e.currentTarget as any).elements?.['_gotcha']?.value || '';
     if (formData._gotcha.trim().length > 0 || domGotcha.trim().length > 0) {
@@ -167,18 +176,11 @@ export const ContactPage: React.FC = () => {
       return;
     }
 
-    const endpoint = import.meta.env.VITE_CONTACT_FORM_ENDPOINT?.trim();
-    if (!endpoint) {
-      setStatus('error');
-      setErrorMessage(
-        'The contact form endpoint is not currently configured. Please send your inquiry directly using the email button below.'
-      );
-      return;
-    }
+    const endpoint = import.meta.env.VITE_CONTACT_FORM_ENDPOINT?.trim() || '/api/contact';
 
     setStatus('submitting');
     setErrorMessage('');
-    setConfirmationStatus('idle');
+    setConfirmationStatus('sending');
 
     try {
       const response = await fetch(endpoint, {
@@ -188,75 +190,43 @@ export const ContactPage: React.FC = () => {
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          name: formData.fullName.trim(),
+          fullName: formData.fullName.trim(),
           email: formData.email.trim(),
-          service: formData.serviceType,
+          serviceType: formData.serviceType,
           message: formData.message.trim(),
           _gotcha: formData._gotcha,
+          turnstileToken,
         }),
       });
 
-      if (response.ok) {
+      const data = await response.json().catch(() => null);
+
+      if (response.ok && data?.success) {
         setStatus('success');
-        const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        setDeliveryTimestamp(timestamp);
-
-        // Enquiry was received by Formspree! Now request confirmation email via serverless relay
-        setConfirmationStatus('sending');
-        try {
-          const confirmRes = await fetch('/api/send-confirmation', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Accept: 'application/json',
-            },
-            body: JSON.stringify({
-              name: formData.fullName.trim(),
-              email: formData.email.trim(),
-              service: formData.serviceType,
-              message: formData.message.trim(),
-              _gotcha: formData._gotcha,
-              turnstileToken: turnstileToken,
-            }),
-          });
-
-          if (confirmRes.ok) {
-            const confirmData = await confirmRes.json().catch(() => null);
-            if (confirmData && confirmData.success === true) {
-              setConfirmationStatus('sent');
-            } else {
-              setConfirmationStatus('failed');
-            }
-          } else {
-            setConfirmationStatus('failed');
-          }
-        } catch {
-          // If serverless relay is unconfigured or unreachable, preserve enquiry success
-          setConfirmationStatus('failed');
-        }
+        setDeliveryTimestamp(
+          data.timestamp || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        );
+        setConfirmationStatus(data.confirmationSent ? 'sent' : 'failed');
       } else {
-        const errorData = await response.json().catch(() => null);
-        let errorText =
+        const errorText =
+          data?.error ||
+          data?.message ||
           'We were unable to deliver your message through the automated gateway. Please use our direct email link below.';
 
-        if (errorData?.errors && Array.isArray(errorData.errors)) {
-          errorText =
-            errorData.errors
-              .map((err: { field?: string; message?: string }) => err.message || err.field)
-              .filter(Boolean)
-              .join(', ') || errorText;
-        } else if (errorData?.error) {
-          errorText = errorData.error;
-        } else if (errorData?.message) {
-          errorText = errorData.message;
-        }
-
         setStatus('error');
+        setConfirmationStatus('idle');
         setErrorMessage(errorText);
+
+        if (window.turnstile && turnstileWidgetIdRef.current) {
+          try {
+            window.turnstile.reset(turnstileWidgetIdRef.current);
+          } catch (_) {}
+        }
+        setTurnstileToken('');
       }
     } catch {
-      // Network or configuration failure: honest error reporting
       setStatus('error');
+      setConfirmationStatus('idle');
       setErrorMessage(
         'Delivery endpoint is currently unreachable. Please use the direct email button below to send your inquiry without losing any information.'
       );
@@ -417,7 +387,7 @@ export const ContactPage: React.FC = () => {
                     <div className="p-4 bg-brand-bg-alt rounded-xl border border-brand-border text-xs space-y-2 text-brand-slate">
                       <div><strong className="text-brand-navy">Service:</strong> {formData.serviceType}</div>
                       <div><strong className="text-brand-navy">Client Email:</strong> {formData.email}</div>
-                      <div><strong className="text-brand-navy">Recipient:</strong> usolveofficial@gmail.com</div>
+                      <div><strong className="text-brand-navy">Recipient:</strong> {COMPANY_INFO.email}</div>
                       <div className="pt-2 border-t border-brand-border/60">
                         <strong className="text-brand-navy">Confirmation Email: </strong>
                         {confirmationStatus === 'sending' && (
@@ -621,8 +591,14 @@ export const ContactPage: React.FC = () => {
 
                     {/* Cloudflare Turnstile Bot Protection (Visible when VITE_TURNSTILE_SITE_KEY is configured) */}
                     {turnstileSiteKey && (
-                      <div className="flex justify-start pt-1 pb-1">
+                      <div className="pt-1 pb-1 space-y-1.5">
                         <div ref={turnstileContainerRef} />
+                        {errors.turnstile && (
+                          <p className="text-xs text-red-600 flex items-center gap-1">
+                            <AlertCircle className="w-3.5 h-3.5" />
+                            <span>{errors.turnstile}</span>
+                          </p>
+                        )}
                       </div>
                     )}
 

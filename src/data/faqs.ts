@@ -41,7 +41,7 @@ export const FAQS_DATA: FaqItem[] = [
     category: 'process',
     question: 'How do I discuss my project?',
     answer:
-      'You can reach out directly via our Contact page form, send an email to usolveofficial@gmail.com, or call us at +91 9492439986. We will schedule a direct discussion to understand your ideas, outline what is needed, and discuss realistic technical approaches.',
+      'You can reach out directly via our Contact page form, send an email to info@usolve.in, or call us at +91 9492439986. We will schedule a direct discussion to understand your ideas, outline what is needed, and discuss realistic technical approaches.',
   },
   {
     id: 'request-quotation',

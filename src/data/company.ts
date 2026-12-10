@@ -4,7 +4,7 @@ export const COMPANY_INFO = {
   name: 'USolve',
   tagline: 'Code Meets Creativity',
   type: 'Software development and digital solutions company',
-  email: 'usolveofficial@gmail.com',
+  email: 'info@usolve.in',
   phone: '+91 9492439986',
   phoneDisplay: '+91 94924 39986',
   instagram: 'https://www.instagram.com/usolve_official/',

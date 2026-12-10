@@ -91,6 +91,16 @@ export const ROUTE_SEO: Record<string, PageSeoProps> = {
       'About USolve, Uday Kiran Tippani, Uday, Kiran, Tippani, Jabeed Shaik, software founder, tech leadership India, Code Meets Creativity, budget friendly software company, reliable engineering, software development company story',
     ogType: 'website',
   },
+  careers: {
+    title: 'Careers at USolve — Start Your Journey | Remote Growth Associate Program',
+    description:
+      'Start your journey with USolve. Explore 100% remote, flexible part-time & full-time roles including the USolve Growth Associate Program (performance-based pay). Apply at growth.usolve.in.',
+    path: '/careers',
+    ogImage: '/assets/brand/og-share-careers.jpg',
+    keywords:
+      'USolve careers, USolve Growth Associate, remote jobs India, part time remote work, performance based salary, growth.usolve.in, work with USolve, Uday Kiran Tippani',
+    ogType: 'website',
+  },
   contact: {
     title: 'Contact Us — USolve | Let’s Talk About Your Software Project',
     description:
@@ -98,7 +108,7 @@ export const ROUTE_SEO: Record<string, PageSeoProps> = {
     path: '/contact',
     ogImage: '/assets/brand/og-share-contact.jpg',
     keywords:
-      'Contact USolve, hire software developers, software project quotation, budget friendly software company, website consultation, Uday Kiran Tippani contact, usolveofficial@gmail.com, hire web developer India',
+      'Contact USolve, hire software developers, software project quotation, budget friendly software company, website consultation, Uday Kiran Tippani contact, info@usolve.in, hire web developer India',
     ogType: 'website',
   },
   faqs: {

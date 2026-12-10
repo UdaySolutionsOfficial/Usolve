@@ -94,7 +94,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                 <h2 className="text-xl font-bold">3. Form Delivery & Third-Party Processing</h2>
               </div>
               <p>
-                Contact form inquiries submitted via our website are processed through our configured secure transmission gateway (such as a serverless email API or verified form delivery service) and dispatched directly to the official company inbox at <code>usolveofficial@gmail.com</code>. We do not store inquiry messages in an unsecured public database.
+                Contact form inquiries submitted via our website are processed through our configured secure transmission gateway (Cloudflare Turnstile verification and Resend email API) and dispatched directly to the official company inbox at <code>info@usolve.in</code>. We do not store inquiry messages in an unsecured public database.
               </p>
             </div>
 

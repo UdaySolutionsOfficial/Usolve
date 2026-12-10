@@ -36,6 +36,13 @@ const ROUTE_META: Record<string, RouteMeta> = {
     ogImage: '/assets/brand/og-share-about.jpg',
     ogAlt: 'About USolve — Led by Uday Kiran Tippani & Jabeed Shaik',
   },
+  '/careers': {
+    title: 'Careers at USolve — Start Your Journey | Remote Growth Associate Program',
+    description:
+      'Start your journey with USolve. Explore 100% remote, flexible part-time & full-time roles including the USolve Growth Associate Program (performance-based pay). Apply at growth.usolve.in.',
+    ogImage: '/assets/brand/og-share-careers.jpg',
+    ogAlt: 'Careers at USolve — Growth Associate Program (Remote)',
+  },
   '/contact': {
     title: 'Contact Us — USolve | Let’s Talk About Your Software Project',
     description:

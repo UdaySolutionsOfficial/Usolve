@@ -108,6 +108,19 @@
     </image:image>
   </url>
 
+  <!-- Careers -->
+  <url>
+    <loc>https://usolve.in/careers</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://usolve.in/assets/brand/og-share-careers.jpg</image:loc>
+      <image:title>Careers at USolve — Growth Associate Program</image:title>
+      <image:caption>Start your journey with USolve: 100% remote part-time &amp; full-time Growth Associate Program</image:caption>
+    </image:image>
+  </url>
+
   <!-- Contact Us -->
   <url>
     <loc>https://usolve.in/contact</loc>
